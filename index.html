@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tambulam Agarbathies</title>
+<meta name="claude:search" content="The website of Tambulam Agarbathies, an incense brand from Sri Lakshmi Venkateswara Industries in Andhra Pradesh. Visitors browse thirty agarbatti, sambrani and loban products, read the family story and order on WhatsApp. It opens with an animated logo reveal and a full-screen, colour-changing fragrance slider with drifting petals and smoke. Also an incense shop, agarbatti catalogue or puja products site.">
+<meta name="description" content="Tambulam Agarbathies by Sri Lakshmi Venkateswara Industries, Tadipatri. Floral and scented agarbathies, sambrani, loban and zipper pouches. Divine Fragrance & Aromatic Bliss.">
+<meta name="theme-color" content="#140b07">
+<link rel="icon" href="img/slvi-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="is-loading">
+
+<!-- Logo reveal -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-halo"></div><div class="intro-rays"></div>
+  <canvas id="intro-dust"></canvas>
+  <canvas id="intro-smoke"></canvas>
+  <div class="intro-stage">
+    <div class="intro-mandala"></div>
+    <div class="intro-logo">
+      <svg viewBox="0 0 1021 481" class="logo-svg">
+        <defs>
+          <linearGradient id="shine" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff6d8" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="logoclip"><ellipse cx="510" cy="240" rx="508" ry="238"/></clipPath>
+        </defs>
+        <g class="ring">
+          <ellipse class="ring-fill" cx="510" cy="240" rx="506" ry="236" fill="#00aeef"/>
+          <ellipse class="ring-cut" cx="526" cy="231" rx="476" ry="214" fill="#fff"/>
+          <ellipse class="ring-line draw" cx="510" cy="240" rx="506" ry="236" fill="none" stroke="#5fd3ff" stroke-width="6"/>
+        </g>
+        <g class="globe" fill="none" stroke="#f7941d" stroke-width="13" stroke-linecap="round">
+          <ellipse class="draw" cx="520" cy="236" rx="420" ry="196"/>
+          <path class="draw" d="M150 150 Q520 40 890 150"/>
+          <path class="draw" d="M120 196 Q520 86 920 196"/>
+          <path class="draw" d="M120 278 Q520 388 920 278"/>
+          <path class="draw" d="M150 324 Q520 432 890 324"/>
+          <path class="draw" d="M520 40 L520 432"/>
+          <path class="draw" d="M400 46 Q300 236 400 428"/>
+          <path class="draw" d="M640 46 Q740 236 640 428"/>
+        </g>
+        <text class="slvi" x="515" y="322" text-anchor="middle">SLVI</text>
+        <rect class="shine" x="-300" y="0" width="260" height="481" fill="url(#shine)" clip-path="url(#logoclip)" transform="skewX(-18)"/>
+      </svg>
+      <img class="logo-real" src="img/slvi-logo.webp" alt="">
+    </div>
+    <div class="intro-word"><span>T</span><span>A</span><span>M</span><span>B</span><span>U</span><span>L</span><span>A</span><span>M</span></div>
+    <div class="intro-tag">Divine Fragrance &amp; Aromatic Bliss</div>
+  </div>
+  <div class="intro-ember"></div>
+  <div class="intro-meter">
+    <div class="stick"><i class="burn"></i><b class="tip"></b></div>
+    <span class="count">0</span>
+  </div>
+  <button class="intro-skip" type="button">Skip</button>
+</div>
+
+<div class="cursor"><i class="c-ring"><b>View</b></i><i class="c-dot"></i></div>
+<canvas id="trail"></canvas>
+<div class="veil" aria-hidden="true"><div class="pane"></div><i class="edge"></i><div class="mark"><img src="img/slvi-logo.webp" alt=""><span>Tambulam</span></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a class="brand" href="#home" aria-label="Tambulam Agarbathies home">
+    <img src="img/slvi-logo.webp" alt="SLVI" width="64" height="30">
+    <span><b>Tambulam</b><small>Agarbathies</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#products" data-nav="products">Collection</a>
+    <a href="#about" data-nav="about">Our story</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <a class="btn btn-line head-wa magnetic" href="https://wa.me/918555915554" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Order now</span>
+  </a>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="menu" aria-hidden="true">
+  <nav>
+    <a href="#home"><span><i>I</i>Home</span></a>
+    <a href="#products"><span><i>II</i>Collection</span></a>
+    <a href="#about"><span><i>III</i>Our story</span></a>
+    <a href="#contact"><span><i>IV</i>Contact</span></a>
+  </nav>
+  <p>+91 85559 15554 · tagarbathies@gmail.com</p>
+</div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="foot-glow"></div>
+  <div class="wrap foot-cta"><span class="label lt" style="justify-content:center">Order on WhatsApp</span><h2>Let fragrance <em>lead your prayer</em></h2><a class="btn btn-gold magnetic" href="https://wa.me/918555915554?text=Hello%20Tambulam%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Start your order</span></a></div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="img/slvi-logo.webp" alt="SLVI" width="120" height="57">
+      <p>Tambulam Agarbathies is the incense brand of Sri Lakshmi Venkateswara Industries, crafting devotional fragrances in Tadipatri since 1996.</p>
+    </div>
+    <div>
+      <h4>Collection</h4>
+      <a href="#c-floral">Floral agarbathies</a>
+      <a href="#c-scented">Scented agarbathies</a>
+      <a href="#c-sambrani">Sambrani &amp; dhoop</a>
+      <a href="#c-loban">Loban</a>
+      <a href="#c-zipper_pouches">Zipper pouches</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#about">Our story</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Become a distributor</a>
+      <a href="#privacy">Privacy policy</a>
+      <a href="#terms">Terms &amp; conditions</a>
+      <a href="#legal">Legal &amp; compliance</a>
+    </div>
+    <div class="foot-contact">
+      <h4>Visit &amp; call</h4>
+      <p>1/2-269-8-1, Ganesh Nagar, Tadipatri – 515411<br>Anantapur District, Andhra Pradesh, India</p>
+      <a href="tel:+918555915554">+91 85559 15554</a>
+      <a href="mailto:tagarbathies@gmail.com">tagarbathies@gmail.com</a>
+    </div>
+  </div>
+  <div class="foot-word" aria-hidden="true"><span>T</span><span>A</span><span>M</span><span>B</span><span>U</span><span>L</span><span>A</span><span>M</span></div>
+  <div class="wrap foot-base">
+    <span>© 2026 Sri Lakshmi Venkateswara Industries. All rights reserved.</span>
+    <span>Regd. trademark Tambulam®</span>
+  </div>
+</footer>
+
+<a class="wa-float magnetic" href="https://wa.me/918555915554?text=Hello%20Tambulam%2C%20I%20am%20interested%20in%20your%20agarbathi%20products." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.3a8.2 8.2 0 1 1 6.96 3.83Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M5 19c9 0 14-6 14-15C10 4 5 9 5 19Zm0 0 8-8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9Z"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M12 2v3m-5 4h10l-5-4-5 4Zm-2 4h14M6 13v7m12-7v7M3 20h18M10 20v-4h4v4"/></symbol>
+</svg>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
