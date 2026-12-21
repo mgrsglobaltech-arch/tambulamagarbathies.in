@@ -18,7 +18,7 @@ const arrow = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
 const chars = w => [...w].map(c => c === ' ' ? '<span class="ch">&nbsp;</span>' : `<span class="ch">${esc(c)}</span>`).join('');
 const ls = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
 /* ---------- ornaments ---------- */
 function mandalaSVG(cls = '') {
@@ -375,23 +375,35 @@ const JOURNEY = [
   { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/journey/prayer.webp" alt="Cup sambrani with a Ganesh idol and a diya" loading="lazy">', pos: '50% 62%' },
   { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/hero/banner.webp" alt="" class="soft" loading="lazy">', pos: '50% 30%' }
 ];
-function journeyHTML() {
+/* full story: how it is made, then how it reaches your mandir */
+const STORY = [
+  { k: 'Bamboo', cap: 'It begins <em>with bamboo.</em>', t: 'A slender, natural spine', d: 'Thin bamboo sticks, natural resins and fragrant oils: the honest ingredients of every Tambulam agarbatti.', media: '<img src="img/journey/nature.webp" alt="Bamboo leaves, resin and incense sticks" loading="lazy">', pos: '50% 50%', smoke: 0 },
+  { k: 'Masala', cap: 'Ground <em>from nature.</em>', t: 'Sandalwood, wood powder &amp; herbs', d: 'Fragrant woods and natural powders are ground and blended into the masala that coats each stick.', media: '<img src="img/craft/masala.webp" alt="Sandalwood being ground into paste on a stone" loading="lazy">', pos: '50% 60%', smoke: 0, cr: 'Photo: Harsha K R, CC BY-SA 2.0' },
+  { k: 'Rolling', cap: 'Rolled <em>by hand.</em>', t: 'Patient, skilled hands', d: 'Each stick is rolled in masala until it is evenly coated: a craft passed down through generations of artisans.', media: '<img src="img/craft/rolling.webp" alt="An artisan rolling incense sticks by hand" loading="lazy">', pos: '30% 55%', smoke: 0, cr: 'Photo: Rod Waddington, CC BY-SA 2.0' },
+  { k: 'Drying', cap: 'Rested <em>in open air.</em>', t: 'Sun and time', d: 'Thousands of freshly rolled sticks dry in the open air until they are firm and ready to hold fragrance.', media: '<img src="img/craft/drying.webp" alt="Rows of incense sticks drying in the sun" loading="lazy">', pos: '50% 50%', smoke: 0, cr: 'Photo: Yasserius, CC BY-SA 4.0' },
+  { k: 'Perfuming', cap: 'Kissed <em>with fragrance.</em>', t: 'The soul of the stick', d: 'Dipped in rich blends of rose, sandal, champa, lavender and more, the fragrance sinks deep into every stick.', media: '<img src="img/craft/perfume.webp" alt="Agarbattis in fragrance trays below shelves of perfume oils" loading="lazy">', pos: '50% 45%', smoke: 0, cr: 'Photo: Vis M, CC BY-SA 4.0' },
+  { k: 'Packing', cap: 'Sealed <em>with devotion.</em>', t: 'Fresh in every Tambulam pack', d: 'Packed fresh at Sri Lakshmi Venkateswara Industries, Tadipatri, so every fragrance reaches you just as we made it.', media: '<img src="img/journey/rolled.webp" alt="A Tambulam pack with bundles of incense sticks" loading="lazy">', pos: '45% 60%', smoke: .5 },
+  ...JOURNEY
+];
+function journeyHTML(L = JOURNEY, head = 'From our hands to your mandir') {
   return `<section class="journey">
     <div class="jpin">
-      ${JOURNEY.map((s, i) => `<div class="scene${i === JOURNEY.length - 1 ? ' finale' : ''}" style="--pos:${s.pos}">
+      ${L.map((s, i) => `<div class="scene${i === L.length - 1 ? ' finale' : ''}" style="--pos:${s.pos}">
         <div class="sbg">${s.media}</div><div class="sshade"></div>
-        ${i === JOURNEY.length - 1 ? `<div class="rays"></div>${mandalaSVG('jmd')}` : ''}
+        ${i === L.length - 1 ? `<div class="rays"></div>${mandalaSVG('jmd')}` : ''}
+        ${s.cr ? `<small class="credit">${s.cr}</small>` : ''}
       </div>`).join('')}
       <i class="wipe-edge"></i>
       <canvas class="jsmoke"></canvas><canvas class="fx-dust"></canvas>
-      <div class="jhead"><span class="label lt">From our hands to your mandir</span></div>
-      ${JOURNEY.map((s, i) => `<div class="jtxt" data-i="${i}"><div class="scap"><span class="label lt">${ROMAN[i]} · ${s.k}</span><h2>${s.cap}</h2></div><div class="gcard"><b>${s.t}</b><p>${s.d}</p></div></div>`).join('')}
-      <ol class="jrail">${JOURNEY.map(s => `<li><i></i><span>${s.k}</span></li>`).join('')}</ol>
+      <div class="jhead"><span class="label lt">${head}</span></div>
+      ${L.map((s, i) => `<div class="jtxt" data-i="${i}"><div class="scap"><span class="label lt">${ROMAN[i]} · ${s.k}</span><h2>${s.cap}</h2></div><div class="gcard"><b>${s.t}</b><p>${s.d}</p></div></div>`).join('')}
+      <ol class="jrail">${L.map(s => `<li><i></i><span>${s.k}</span></li>`).join('')}</ol>
     </div>
   </section>`;
 }
-function journeyInit(root) {
+function journeyInit(root, L = JOURNEY) {
   const sec = $('.journey', root); if (!sec) return;
+  const VIDX = L.findIndex(x => x.media.startsWith('<video'));
   field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 40 });
   const scenes = $$('.scene', sec), txts = $$('.jtxt', sec), rail = $$('.jrail li', sec), N = scenes.length;
   const sm = new TB.Smoke($('.jsmoke', sec), { rate: 0, size: 1.6, alpha: .55, rise: .8, src: () => { const c = $('.jsmoke', sec); return [c.clientWidth * (.5 + Math.sin(Date.now() / 1800) * .06), c.clientHeight + 10]; } });
@@ -401,8 +413,8 @@ function journeyInit(root) {
   const setStep = (i, force) => {
     if (i === cur && !force) return; cur = i;
     rail.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', k < i); });
-    sm.rate = i === N - 1 ? 2.2 : 1;
-    if (vid) i === 0 ? vid.play().catch(() => {}) : vid.pause();
+    sm.rate = i === N - 1 ? 2.2 : (L[i].smoke ?? 1);
+    if (vid) i === VIDX ? vid.play().catch(() => {}) : vid.pause();
   };
   if (reduce) { gsap.set(txts, { opacity: 1 }); setStep(N - 1); return; }
   const md = $('.jmd', sec); drawSVG(md);
@@ -415,23 +427,23 @@ function journeyInit(root) {
       .fromTo($$('.scap > *', t), { y: 70, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .06, ease: 'power3.out' }, at)
       .fromTo($('.gcard', t), { x: 70, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'power3.out' }, at + .1);
   };
-  const outText = (i, at) => tl.to([...$$('.scap > *', txts[i]), $('.gcard', txts[i])], { y: -50, opacity: 0, filter: 'blur(10px)', duration: .22, ease: 'power2.in' }, at).set(txts[i], { autoAlpha: 0 }, at + .23);
+  const outText = (i, at) => tl.to([...$$('.scap > *', txts[i]), $('.gcard', txts[i])], { y: -50, opacity: 0, filter: 'blur(10px)', duration: .2, ease: 'power2.in' }, at).set(txts[i], { autoAlpha: 0 }, at + .21);
   tl.fromTo($('.sbg', scenes[0]), { scale: 1.25 }, { scale: 1.04, duration: 1.2 }, 0);
-  inText(0, .05);
+  inText(0, .02);
   for (let i = 1; i < N; i++) {
     const at = i;
-    outText(i - 1, at - .4);
-    tl.fromTo(scenes[i], { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .4, ease: 'power3.inOut' }, at - .18)
-      .fromTo('.wipe-edge', { top: '100%', opacity: 1 }, { top: '0%', duration: .4, ease: 'power3.inOut' }, at - .18)
+    outText(i - 1, at - .3);
+    tl.fromTo(scenes[i], { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .3, ease: 'power3.inOut' }, at - .08)
+      .fromTo('.wipe-edge', { top: '100%', opacity: 1 }, { top: '0%', duration: .3, ease: 'power3.inOut' }, at - .08)
       .set('.wipe-edge', { opacity: 0 }, at + .23)
-      .fromTo($('.sbg', scenes[i]), { scale: 1.3 }, { scale: 1.04, duration: 1.2 }, at - .18);
-    inText(i, at + .22);
+      .fromTo($('.sbg', scenes[i]), { scale: 1.3 }, { scale: 1.04, duration: 1.1 }, at - .08);
+    inText(i, at + .14);
   }
   tl.fromTo($('.finale .rays', sec), { opacity: 0, scale: .6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 10, duration: .8 }, N - 1)
     .to($$('.dr', md), { strokeDashoffset: 0, duration: .8, stagger: { amount: .3 } }, N - 1)
     .to({}, { duration: .35 });
   ST.create({ trigger: $('.jpin', sec), start: 'top top', end: () => '+=' + innerHeight * (N + .4), pin: true, scrub: 1, animation: tl,
-    onUpdate: st => setStep(Math.min(N - 1, Math.floor(st.progress * tl.duration() + .1))),
+    onUpdate: st => setStep(Math.min(N - 1, Math.floor(st.progress * tl.duration() + .08))),
     onToggle: st => { if (!st.isActive) { sm.rate = 0; vid?.pause(); } else setStep(cur < 0 ? 0 : cur, true); } });
 }
 
@@ -493,9 +505,7 @@ views.home = () => {
       <div class="cap"><b>Divine Fragrance &amp; <i>Aromatic Bliss</i></b><a class="btn btn-gold magnetic" href="#products"><span>All ${P.length} products</span>${arrow}</a></div></div></div></div>
   </section>
 
-  ${craftHTML()}
-
-  ${journeyHTML()}
+  ${journeyHTML(STORY, 'How it is made · how it reaches your mandir')}
 
   <section class="colls">
     <div class="wrap">
@@ -676,8 +686,7 @@ views.home.init = root => {
   const panels = $$('.panel', root);
   panels.forEach(pn => pn.addEventListener('pointerenter', () => panels.forEach(x => x.classList.toggle('on', x === pn))));
 
-  craftInit(root);
-  journeyInit(root);
+  journeyInit(root, STORY);
   sagaInit(root);
   field($('.fx-cta', root), 'sandal', { kinds: ['dust', 'dust', 'spark'], count: 40 });
   tilt(root);
