@@ -124,11 +124,12 @@
   class Field {
     constructor(canvas, opt = {}) {
       this.c = canvas; this.g = canvas.getContext('2d');
-      this.n = opt.count || 28; this.front = !!opt.front; this.scale = opt.scale || 1; this.kinds = opt.kinds || null; this.slow = opt.slow || 1;
+      this.n = Math.round((opt.count || 28) * (innerWidth < 760 ? .55 : 1)); this.front = !!opt.front; this.scale = opt.scale || 1; this.kinds = opt.kinds || null; this.slow = opt.slow || 1;
       this.list = []; this.mx = 0; this.my = 0; this.t = 0; this.alive = true; this.speed = 1;
       this.set(opt.fx || 'petal', opt.col || '#e0306f', opt.acc || '#ffd3e2');
       this.resize = this.resize.bind(this); this.tick = this.tick.bind(this);
       this.ro = new ResizeObserver(this.resize); this.ro.observe(canvas);
+      this.vis = true; this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; }); this.io.observe(canvas);
       this.resize();
       if (!reduce) requestAnimationFrame(this.tick); else this.drawStatic();
     }
@@ -156,7 +157,7 @@
     tick() {
       if (!this.alive) return;
       requestAnimationFrame(this.tick);
-      if (this.paused) return;
+      if (this.paused || !this.vis) return;
       const g = this.g, w = this.w, h = this.h;
       this.t += 1;
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -188,7 +189,7 @@
       const g = this.g; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, this.w, this.h);
       this.list.forEach(p => { const img = sprite(p.kind, p.col, Math.round(p.sz)); g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.drawImage(img, -p.sz, -p.sz, p.sz * 2, p.sz * 2); g.restore(); });
     }
-    destroy() { this.alive = false; this.ro.disconnect(); }
+    destroy() { this.alive = false; this.ro.disconnect(); this.io.disconnect(); }
   }
 
   /* ---------- Smoke ---------- */
@@ -201,6 +202,7 @@
       this.list = []; this.t = 0; this.alive = true; this.acc = 0;
       this.resize = this.resize.bind(this); this.tick = this.tick.bind(this);
       this.ro = new ResizeObserver(this.resize); this.ro.observe(canvas); this.resize();
+      this.vis = true; this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; }); this.io.observe(canvas);
       if (!reduce) requestAnimationFrame(this.tick);
     }
     resize() { const r = this.c.getBoundingClientRect(); this.w = r.width; this.h = r.height; this.c.width = Math.max(1, r.width * DPR); this.c.height = Math.max(1, r.height * DPR); }
@@ -210,7 +212,7 @@
     tick() {
       if (!this.alive) return;
       requestAnimationFrame(this.tick);
-      if (this.paused) return;
+      if (this.paused || !this.vis) return;
       this.t++;
       const g = this.g;
       if (this.rate) {
@@ -235,7 +237,7 @@
       }
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     }
-    destroy() { this.alive = false; this.ro.disconnect(); }
+    destroy() { this.alive = false; this.ro.disconnect(); this.io.disconnect(); }
   }
 
   TB.Field = Field; TB.Smoke = Smoke; TB.reduce = reduce;

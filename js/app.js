@@ -44,18 +44,6 @@ const HERO = [
   { pid: 's15', theme: 'talambralu', word: 'TALAMBRALU', img: 'img/hero/talambralu.webp', kicker: 'Jumbo pack, four in one' }
 ];
 
-/* family saga – used on home and about */
-const SAGA = [
-  { yr: 'The Roots', label: 'Foundation of values', title: 'Where integrity became the beginning', who: 'B. Chinna Venkata Subbaiah', role: 'The founder of values', img: 'img/about/father.webp',
-    story: ['A self-employed entrepreneur guided by discipline and ethics, he began manufacturing and selling turmeric powder under his own brand.', 'His uncompromising honesty and commitment to quality earned lasting trust — values that later became the moral foundation of the family’s fragrance legacy.'] },
-  { yr: '1991', label: 'Experience & expansion', title: 'Vision shaped by market wisdom', who: 'B. Venkata Seshaphani', role: 'Chairman & Founder, SLVI', img: 'img/about/son.webp',
-    story: ['Inspired by his father’s integrity, he emerged as a dynamic, self-made entrepreneur.', 'Between 1991 and 1994 his Rasam Powder, Sambar Powder and Garam Masala won wide acceptance across Rayalaseema — shaping a deep understanding of aroma, freshness and authenticity.'] },
-  { yr: '1996', label: 'Birth of a fragrance legacy', title: 'Sri Lakshmi Venkateswara Industries', who: 'Tambulam Agarbattis', role: 'Tadipatri, Andhra Pradesh', img: 'img/hero/banner.webp',
-    story: ['In 1996 SLVI was established, marking the family’s entry into incense manufacturing.', 'Beginning with a modest team of twenty skilled artisans, Tambulam grew across Andhra Pradesh and Telangana — uniting heritage, fragrance and faith.'] },
-  { yr: 'Today', label: 'A living tradition', title: 'Tambulam — an auspicious offering', who: 'Thirty fragrances', role: 'Five collections', img: 'img/hero-tara.webp',
-    story: ['Tambulam, the offering of betel leaves, has been inseparable from Indian ritual for thousands of years — a symbol of auspicious beginnings and respect.', 'Today the name lives on in every pack we make, carrying devotion from our family to yours.'] }
-];
-
 /* ---------- smooth scroll ---------- */
 let lenis = null;
 if (!reduce && window.Lenis) {
@@ -192,64 +180,200 @@ const cta = () => `<section class="cta"><canvas class="fx-cta"></canvas><div cla
   <p data-rv>Dealers, distributors and wholesalers: partner with Sri Lakshmi Venkateswara Industries and offer families a fragrance they trust.</p>
   <div class="acts" data-rv=".15"><a class="btn btn-gold magnetic" target="_blank" rel="noopener" href="${wa('Hello Tambulam, I would like to become a distributor. Please share the details.')}"><span>Distributor enquiry</span>${arrow}</a><a class="btn btn-line magnetic" href="#contact"><span>Contact us</span></a></div>
 </div></section>`;
+/* ---------- family legacy: each founder beside their own story ---------- */
+const FOUNDERS = [
+  { img: 'img/about/father.webp', who: 'B. Chinna Venkata Subbaiah', role: 'Founder of values', yr: 'The Roots', title: 'Where integrity became the beginning',
+    story: ['A self-employed entrepreneur guided by discipline and ethics, he began manufacturing and selling turmeric powder under his own brand.', 'His uncompromising honesty earned lasting trust — the moral foundation of the family’s fragrance legacy.'] },
+  { img: 'img/about/son.webp', who: 'B. Venkata Seshaphani', role: 'Chairman & Founder, SLVI · leading the business today', yr: '1991 – today', title: 'Vision shaped by market wisdom',
+    story: ['Inspired by his father’s integrity, he built Rasam Powder, Sambar Powder and Garam Masala into trusted names across Rayalaseema between 1991 and 1994.', 'In 1996 he founded Sri Lakshmi Venkateswara Industries and created Tambulam Agarbattis, and he leads the company today.'] }
+];
+const MILES = [
+  { y: 'Roots', t: 'Turmeric powder under the family’s own brand' },
+  { y: '1991', t: 'Rasam, Sambar & Garam Masala across Rayalaseema' },
+  { y: '1996', t: 'SLVI founded with 20 skilled artisans' },
+  { y: 'Today', t: '30 fragrances across Andhra Pradesh & Telangana' }
+];
 const sagaHTML = (head = true) => `<section class="legacy">
   <canvas class="fx-dust"></canvas>
   <div class="wrap">
-    ${head ? `<div class="legacy-head"><span class="label lt" style="justify-content:center">The family legacy</span><h2 class="h2" data-split>Three generations of <em>honest fragrance</em></h2>${orn}<p class="lede" data-rv>Honesty first, then aroma, then devotion. The story of the family behind Sri Lakshmi Venkateswara Industries.</p></div>` : ''}
-    <div class="saga">
-      <div class="saga-pic"><div class="portrait">${finial}<i class="b2"></i><i class="b1"></i><div class="pf">${SAGA.map((s, i) => `<img src="${s.img}" alt="${esc(s.who)}" class="${i ? '' : 'on'}" loading="lazy">`).join('')}</div><span class="plate">${esc(SAGA[0].role)}</span></div></div>
-      <div class="saga-rail"><i></i></div>
-      <div class="saga-text">${SAGA.map((s, i) => `<article class="chap">
-        <div class="mobpic"><img src="${s.img}" alt="" loading="lazy"></div>
-        <span class="rn">${ROMAN[i]} · ${esc(s.label)}</span>
-        <div class="yr">${esc(s.yr)}</div>
-        <h3>${esc(s.title)}</h3>
-        <span class="who">${esc(s.who)}</span><span class="role">${esc(s.role)}</span>
-        <div class="story">${s.story.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-      </article>`).join('')}</div>
-    </div>
-    <div class="quote" data-rv><blockquote>“Aroma, freshness and authenticity — the pillars that defined Tambulam.”</blockquote><cite>The Tambulam family</cite></div>
+    ${head ? `<div class="legacy-head"><span class="label lt" style="justify-content:center">The family legacy</span><h2 class="h2" data-split>Two generations, <em>one promise</em></h2>${orn}</div>` : ''}
+    <div class="founders">${FOUNDERS.map((f, i) => `<article class="fnd">
+      <div class="fpic">${finial}<i class="b2"></i><i class="b1"></i><div class="pf"><img src="${f.img}" alt="${esc(f.who)}" loading="lazy"></div></div>
+      <div class="ftext">
+        <span class="rn">${ROMAN[i]} · ${esc(f.yr)}</span>
+        <h3>${esc(f.title)}</h3>
+        <span class="who">${esc(f.who)}</span><span class="role">${esc(f.role)}</span>
+        <div class="story">${f.story.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      </div></article>`).join('')}</div>
+    <ol class="miles">${MILES.map(m => `<li><b>${esc(m.y)}</b><span>${esc(m.t)}</span></li>`).join('')}</ol>
   </div></section>`;
-
 function sagaInit(root) {
   const sec = $('.legacy', root); if (!sec) return;
-  field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 46 });
-  const imgs = $$('.portrait .pf img', sec), plate = $('.plate', sec), chaps = $$('.chap', sec);
-  let act = 0;
-  const show = i => {
-    if (i === act) return; const prev = act; act = i;
-    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
-    if (!reduce) {
-      gsap.fromTo(imgs[i], { opacity: 0, scale: 1.12, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px) sepia(.28) saturate(.9) contrast(1.06) brightness(.96)', duration: 1.6, ease: 'expo.out', overwrite: true });
-      gsap.to(imgs[prev], { opacity: 0, duration: 1, overwrite: true });
-      gsap.fromTo(plate, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out' });
-    }
-    plate.textContent = SAGA[i].role;
-  };
-  chaps.forEach((c, i) => ST.create({ trigger: c, start: 'top 55%', end: 'bottom 55%', onToggle: st => st.isActive && show(i) }));
-  if (!reduce) {
-    gsap.to($('.saga-rail i', sec), { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.saga', start: 'top 55%', end: 'bottom 55%', scrub: true } });
-    chaps.forEach(c => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 75%' } });
-      tl.fromTo($('.rn', c), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out' })
-        .fromTo($('.yr', c), { opacity: 0, y: 60, filter: 'blur(12px)', letterSpacing: '.12em' }, { opacity: 1, y: 0, filter: 'blur(0px)', letterSpacing: '-.02em', duration: 2, ease: 'expo.out' }, .1)
-        .fromTo($('h3', c), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, .35)
-        .fromTo($('.who', c), { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 1.8, ease: 'power2.inOut' }, .5)
-        .fromTo($('.role', c), { opacity: 0 }, { opacity: 1, duration: 1 }, .9)
-        .fromTo($$('.story p', c), { opacity: 0, y: 24, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.4, stagger: .15, ease: 'expo.out' }, .7);
-    });
-    gsap.fromTo($('.portrait', sec), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.saga', start: 'top 80%' } });
-  }
+  field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 34 });
+  if (reduce) return;
+  $$('.fnd', sec).forEach(f => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 78%' } });
+    tl.fromTo($('.fpic', f), { y: 70, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.8, ease: 'expo.out' })
+      .fromTo($('.pf img', f), { scale: 1.25 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, 0)
+      .fromTo($('.rn', f), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out' }, .2)
+      .fromTo($('h3', f), { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out' }, .3)
+      .fromTo($('.who', f), { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power2.inOut' }, .5)
+      .fromTo($('.role', f), { opacity: 0 }, { opacity: 1, duration: 1 }, .9)
+      .fromTo($$('.story p', f), { opacity: 0, y: 20, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.3, stagger: .15, ease: 'expo.out' }, .7);
+    gsap.fromTo($('.pf img', f), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  const ml = $('.miles', sec);
+  gsap.fromTo($$('li', ml), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: ml, start: 'top 88%' } });
+  gsap.fromTo(ml, { '--line': 0 }, { '--line': 1, duration: 2, ease: 'expo.inOut', scrollTrigger: { trigger: ml, start: 'top 88%' } });
 }
 
-/* ---------- journey: from our hands to your mandir ---------- */
+/* ---------- the craft: how an agarbatti is made (motion graphic) ---------- */
+const CRAFT = [
+  { t: 'Bamboo', h: 'A slender beginning', d: 'Thin bamboo sticks are cut, split and cleaned to form the spine of every agarbatti.' },
+  { t: 'Masala', h: 'Nature, ground fine', d: 'Wood powder, charcoal and natural binders are blended into a smooth, earthy masala.' },
+  { t: 'Rolling', h: 'Rolled by hand', d: 'Each stick is rolled in masala until it is evenly coated, by skilled hands in Tadipatri.' },
+  { t: 'Drying', h: 'Rested in open air', d: 'The coated sticks rest and dry until they are firm and ready to hold fragrance.' },
+  { t: 'Perfuming', h: 'The soul of the stick', d: 'Dipped in rich blends of rose, sandal, champa and more, the fragrance sinks deep within.' },
+  { t: 'Packing', h: 'Sealed fresh', d: 'Packed fresh into Tambulam packs, so every fragrance reaches your mandir intact.' }
+];
+function craftHTML() {
+  const sx = Array.from({ length: 11 }, (_, i) => 330 + i * 14);
+  const sticks = sx.map((x, i) => `<line class="cs" x1="${x}" y1="110" x2="${x}" y2="420" data-i="${i}"/>`).join('');
+  const grains = Array.from({ length: 26 }, (_, i) => `<circle class="gr" cx="${330 + (i * 37) % 140}" cy="${80 + (i * 23) % 60}" r="${3 + (i % 3) * 1.6}" fill="${['#3a2416', '#6b4428', '#1f1712', '#8a5a33'][i % 4]}"/>`).join('');
+  const rack = r => Array.from({ length: 16 }, (_, i) => `<g class="ds"><line x1="${210 + i * 24}" y1="${r}" x2="${210 + i * 24}" y2="${r + 120}" stroke="#d9b27a" stroke-width="3"/><line x1="${210 + i * 24}" y1="${r}" x2="${210 + i * 24}" y2="${r + 96}" stroke="#5a2a14" stroke-width="6" stroke-linecap="round"/></g>`).join('');
+  const rays = Array.from({ length: 16 }, (_, i) => `<line x1="660" y1="40" x2="660" y2="8" transform="rotate(${i * 22.5} 660 78)"/>`).join('');
+  const swirl = (c, d, k) => `<path class="sw" d="${d}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" data-k="${k}"/>`;
+  return `<section class="craft dark">
+    <div class="cpin">
+      <canvas class="fx-dust"></canvas>
+      <div class="ccopy">
+        <span class="label lt">The craft · how an agarbatti is made</span>
+        <div class="cnum"><b>01</b><span>/ 06</span></div>
+        <div class="csteps">${CRAFT.map((c, i) => `<div class="cstep"><span class="ct">${c.t}</span><h3>${c.h}</h3><p>${c.d}</p></div>`).join('')}</div>
+        <div class="cbar"><i></i></div>
+      </div>
+      <div class="cstage">
+        <div class="cglow"></div>
+        <svg class="csvg" viewBox="150 30 520 460" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cgold" x1="0" x2="1"><stop offset="0" stop-color="#f6e2b0"/><stop offset=".5" stop-color="#d6ae62"/><stop offset="1" stop-color="#a87a34"/></linearGradient>
+            <linearGradient id="cbam" x1="0" x2="1"><stop offset="0" stop-color="#9bb15a"/><stop offset=".5" stop-color="#d7d98c"/><stop offset="1" stop-color="#7c8f3e"/></linearGradient>
+            <linearGradient id="cliq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb8"/><stop offset=".5" stop-color="#b57cff"/><stop offset="1" stop-color="#e0a030"/></linearGradient>
+            <radialGradient id="csun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#f2b544"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient>
+            <clipPath id="cvessel"><path d="M330 250 h140 v170 q0 30 -30 30 h-80 q-30 0 -30 -30z"/></clipPath>
+          </defs>
+          <ellipse cx="400" cy="470" rx="300" ry="22" fill="rgba(0,0,0,.35)"/>
+          <g class="st st0">
+            <g class="bamboo"><rect x="372" y="90" width="56" height="340" rx="22" fill="url(#cbam)"/><path d="M372 170h56M372 260h56M372 350h56" stroke="#6d7d33" stroke-width="4"/><path d="M428 140q40-30 70-20q-30 20-70 28z" fill="#7c9a3e"/></g>
+          </g>
+          <g class="sticksAll" stroke="#d9b27a" stroke-width="4" stroke-linecap="round">${sticks}</g>
+          <g class="st st1">
+            <g class="grains">${grains}</g>
+            <path d="M280 330 q120 150 240 0z" fill="url(#cgold)"/><ellipse cx="400" cy="330" rx="120" ry="20" fill="#b98a3e"/>
+            <ellipse class="paste" cx="400" cy="336" rx="108" ry="15" fill="#4a2e1c"/>
+            <path d="M240 330h320" stroke="url(#cgold)" stroke-width="2" opacity=".6"/>
+          </g>
+          <g class="st st2">
+            <rect x="170" y="330" width="460" height="40" rx="12" fill="#6b4226"/><rect x="170" y="330" width="460" height="10" rx="5" fill="#8a5a33"/>
+            <line x1="200" y1="300" x2="600" y2="300" stroke="#d9b27a" stroke-width="6" stroke-linecap="round"/>
+            <rect class="coat" x="200" y="292" width="330" height="16" rx="8" fill="#4e2814"/>
+            <path class="mot" d="M230 270h80M260 255h60M480 270h80" stroke="url(#cgold)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          </g>
+          <g class="st st3">
+            <g class="sun"><circle cx="660" cy="78" r="60" fill="url(#csun)"/><g class="srays" stroke="#f2c460" stroke-width="3" stroke-linecap="round">${rays}</g></g>
+            <rect x="196" y="150" width="408" height="6" rx="3" fill="url(#cgold)"/><rect x="196" y="300" width="408" height="6" rx="3" fill="url(#cgold)"/>
+            <g class="rack1">${rack(156)}</g><g class="rack2">${rack(306)}</g>
+          </g>
+          <g class="st st4">
+            <path d="M330 250 h140 v170 q0 30 -30 30 h-80 q-30 0 -30 -30z" fill="rgba(255,255,255,.08)" stroke="url(#cgold)" stroke-width="2"/>
+            <g clip-path="url(#cvessel)"><rect class="liq" x="320" y="330" width="160" height="140" fill="url(#cliq)" opacity=".85"/></g>
+            <g class="dip"><line x1="380" y1="80" x2="380" y2="360" stroke="#d9b27a" stroke-width="4"/><line x1="380" y1="80" x2="380" y2="330" stroke="#4e2814" stroke-width="7" stroke-linecap="round"/><line x1="420" y1="90" x2="420" y2="370" stroke="#d9b27a" stroke-width="4"/><line x1="420" y1="90" x2="420" y2="340" stroke="#4e2814" stroke-width="7" stroke-linecap="round"/></g>
+            ${swirl('#ff8fb8', 'M360 240 C330 200 390 170 360 130 C340 100 380 80 370 50', 0)}${swirl('#c9a0ff', 'M400 236 C430 196 370 166 405 126 C430 96 390 76 402 40', 1)}${swirl('#f2c460', 'M440 240 C470 200 420 170 446 130 C466 100 430 80 440 52', 2)}
+          </g>
+          <g class="st st5">
+            <g class="pk"><rect x="300" y="160" width="200" height="270" rx="16" fill="#7a1530"/><rect x="300" y="160" width="200" height="270" rx="16" fill="none" stroke="url(#cgold)" stroke-width="3"/>
+            <rect x="320" y="300" width="160" height="110" rx="10" fill="#f8ecd2"/><image href="img/slvi-logo.webp" x="340" y="190" width="120" height="57"/>
+            <text x="400" y="282" text-anchor="middle" fill="#f6e2b0" font-family="Cinzel,serif" font-size="26" letter-spacing="4">TAMBULAM</text>
+            <text x="400" y="365" text-anchor="middle" fill="#7a1530" font-family="Cormorant Garamond,serif" font-style="italic" font-size="21">Divine Fragrances</text></g>
+            <g class="spk" fill="#fff3c4"><path d="M560 150l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M240 210l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+          </g>
+        </svg>
+      </div>
+      <ol class="crail">${CRAFT.map(c => `<li><span>${c.t}</span></li>`).join('')}</ol>
+    </div>
+  </section>`;
+}
+function craftInit(root) {
+  const sec = $('.craft', root); if (!sec) return;
+  field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 30 });
+  const steps = $$('.cstep', sec), rail = $$('.crail li', sec), num = $('.cnum b', sec), N = CRAFT.length;
+  let cur = -1;
+  const setStep = i => {
+    if (i === cur) return; const was = cur; cur = i;
+    num.textContent = String(i + 1).padStart(2, '0');
+    rail.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', k < i); });
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    if (!reduce && was >= 0) gsap.fromTo($$('.ct,h3,p', steps[i]), { y: 28, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: .07, ease: 'expo.out', overwrite: true });
+  };
+  setStep(0);
+  const q = s => $$(s, sec);
+  const ST_ = i => $('.st' + i, sec);
+  if (reduce) { gsap.set(q('.st'), { opacity: 0 }); gsap.set(q('.st5'), { opacity: 1 }); gsap.set(q('.sticksAll'), { opacity: 0 }); return; }
+  const S = q('.cs');
+  gsap.set(q('.st'), { opacity: 0 }); gsap.set(ST_(0), { opacity: 1 });
+  gsap.set(S, { x: i => 400 - sx(i), opacity: 0 });
+  function sx(i) { return 330 + i * 14; }
+  gsap.set(q('.gr'), { y: -160, opacity: 0 });
+  gsap.set(q('.paste'), { scaleY: .2, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+  gsap.set(q('.coat'), { scaleX: 0, transformOrigin: '0% 50%', transformBox: 'fill-box' });
+  gsap.set(q('.ds'), { y: -30, opacity: 0 });
+  gsap.set(q('.liq'), { y: 40 });
+  gsap.set(q('.dip'), { y: -120 });
+  q('.sw').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  gsap.set(q('.pk'), { y: 260, opacity: 0 });
+  gsap.set(q('.spk'), { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+  const swap = (a, b, at) => tl.to(ST_(a), { opacity: 0, duration: .25 }, at).to(ST_(b), { opacity: 1, duration: .25 }, at + .1);
+  // 0 bamboo -> splits into sticks
+  tl.fromTo(q('.bamboo'), { y: 0 }, { y: -12, duration: .5, ease: 'sine.inOut' }, 0)
+    .to(q('.bamboo'), { scaleX: .15, opacity: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: .35 }, .55)
+    .to(S, { x: 0, opacity: 1, duration: .4, stagger: .015 }, .6);
+  // 1 masala
+  swap(0, 1, .95);
+  tl.to(S, { x: i => -250 + (sx(i) - 400) * .2, scale: .6, opacity: .5, transformOrigin: '50% 100%', duration: .4 }, .95)
+    .to(q('.gr'), { y: 230, opacity: 1, duration: .5, stagger: .01, ease: 'power2.in' }, 1.05)
+    .to(q('.gr'), { opacity: 0, duration: .1 }, 1.62)
+    .to(q('.paste'), { scaleY: 1, duration: .3 }, 1.45);
+  // 2 rolling
+  swap(1, 2, 1.95);
+  tl.to(S, { opacity: 0, duration: .2 }, 1.95)
+    .to(q('.coat'), { scaleX: 1, duration: .55, ease: 'power1.inOut' }, 2.15)
+    .fromTo(q('.mot'), { x: -40, opacity: 0 }, { x: 40, opacity: .7, duration: .55 }, 2.15);
+  // 3 drying
+  swap(2, 3, 2.95);
+  tl.to(q('.ds'), { y: 0, opacity: 1, duration: .35, stagger: .012 }, 3.05)
+    .fromTo(q('.srays'), { rotation: 0, transformOrigin: '660px 78px' }, { rotation: 90, duration: .9, ease: 'none' }, 3)
+    .fromTo(q('.sun'), { scale: .6, opacity: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' }, { scale: 1, opacity: 1, duration: .3 }, 3);
+  // 4 perfuming
+  swap(3, 4, 3.95);
+  tl.to(q('.liq'), { y: 0, duration: .3 }, 4)
+    .to(q('.dip'), { y: 0, duration: .3, ease: 'power3.out' }, 4.15)
+    .to(q('.sw'), { strokeDashoffset: 0, duration: .45, stagger: .08 }, 4.4)
+    .to(q('.dip'), { y: -60, duration: .25 }, 4.65);
+  // 5 packing
+  swap(4, 5, 4.95);
+  tl.to(q('.pk'), { y: 0, opacity: 1, duration: .45, ease: 'expo.out' }, 5)
+    .to(q('.spk'), { scale: 1, duration: .25, stagger: .1, ease: 'back.out(3)' }, 5.35)
+    .to({}, { duration: .35 }, 5.6);
+  ST.create({ trigger: $('.cpin', sec), start: 'top top', end: () => '+=' + innerHeight * 4.6, pin: true, scrub: 1, animation: tl,
+    onUpdate: st => { const p = st.progress * tl.duration(); setStep(Math.min(N - 1, Math.floor(p + .05))); $('.cbar i', sec).style.transform = `scaleX(${st.progress})`; } });
+}
+
+/* ---------- journey: to your mandir (clean, one scene at a time) ---------- */
 const JOURNEY = [
-  { k: 'Nature', cap: 'It begins <em>with nature.</em>', t: 'Bamboo, resins &amp; fragrant oils', d: 'Slender bamboo, natural masala, resins and essential oils: the simple, honest ingredients of every Tambulam stick.', media: '<img src="img/journey/nature.webp" alt="Incense ingredients with bamboo leaves">', pos: '50% 50%' },
-  { k: 'Crafted', cap: 'Rolled <em>with care.</em>', t: 'Made in Tadipatri', d: 'Rolled, dried and perfumed by skilled hands at Sri Lakshmi Venkateswara Industries, as our family has done since 1996.', media: '<img src="img/journey/rolled.webp" alt="Bundles of Tambulam incense sticks">', pos: '40% 60%' },
-  { k: 'Sealed', cap: 'Sealed <em>with devotion.</em>', t: 'Fresh in every pack', d: 'Each fragrance is packed fresh, so it reaches your home exactly as we made it.', media: '<img src="img/journey/sealed.webp" alt="Tambulam dhoop packs">', pos: '50% 55%' },
-  { k: 'Your mandir', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/range.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
-  { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/journey/prayer.webp" alt="Cup sambrani with a Ganesh idol and a diya">', pos: '50% 62%' },
-  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/hero/banner.webp" alt="" class="soft">', pos: '50% 30%' }
+  { k: 'Your home', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/range.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
+  { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/journey/prayer.webp" alt="Cup sambrani with a Ganesh idol and a diya" loading="lazy">', pos: '50% 62%' },
+  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/hero/banner.webp" alt="" class="soft" loading="lazy">', pos: '50% 30%' }
 ];
 function journeyHTML() {
   return `<section class="journey">
@@ -257,48 +381,58 @@ function journeyHTML() {
       ${JOURNEY.map((s, i) => `<div class="scene${i === JOURNEY.length - 1 ? ' finale' : ''}" style="--pos:${s.pos}">
         <div class="sbg">${s.media}</div><div class="sshade"></div>
         ${i === JOURNEY.length - 1 ? `<div class="rays"></div>${mandalaSVG('jmd')}` : ''}
-        <div class="scap"><span class="label lt">${ROMAN[i]} · ${s.k}</span><h2>${s.cap}</h2></div>
-        <div class="gcard"><b>${s.t}</b><p>${s.d}</p></div>
       </div>`).join('')}
+      <i class="wipe-edge"></i>
       <canvas class="jsmoke"></canvas><canvas class="fx-dust"></canvas>
       <div class="jhead"><span class="label lt">From our hands to your mandir</span></div>
-      <ol class="jrail">${JOURNEY.map((s, i) => `<li><i></i><span>${s.k}</span></li>`).join('')}</ol>
+      ${JOURNEY.map((s, i) => `<div class="jtxt" data-i="${i}"><div class="scap"><span class="label lt">${ROMAN[i]} · ${s.k}</span><h2>${s.cap}</h2></div><div class="gcard"><b>${s.t}</b><p>${s.d}</p></div></div>`).join('')}
+      <ol class="jrail">${JOURNEY.map(s => `<li><i></i><span>${s.k}</span></li>`).join('')}</ol>
     </div>
   </section>`;
 }
 function journeyInit(root) {
   const sec = $('.journey', root); if (!sec) return;
-  field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 46 });
-  const scenes = $$('.scene', sec), rail = $$('.jrail li', sec), N = scenes.length;
+  field($('.fx-dust', sec), 'sandal', { kinds: ['dust'], count: 40 });
+  const scenes = $$('.scene', sec), txts = $$('.jtxt', sec), rail = $$('.jrail li', sec), N = scenes.length;
   const sm = new TB.Smoke($('.jsmoke', sec), { rate: 0, size: 1.6, alpha: .55, rise: .8, src: () => { const c = $('.jsmoke', sec); return [c.clientWidth * (.5 + Math.sin(Date.now() / 1800) * .06), c.clientHeight + 10]; } });
   onClean(() => sm.destroy());
   const vid = $('video', sec);
   let cur = -1;
-  const setStep = i => {
-    if (i === cur) return; cur = i;
+  const setStep = (i, force) => {
+    if (i === cur && !force) return; cur = i;
     rail.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', k < i); });
-    sm.rate = i >= 3 ? (i === N - 1 ? 2.2 : 1.1) : 0;
-    if (vid) i >= 2 && i <= 4 ? vid.play().catch(() => {}) : vid.pause();
+    sm.rate = i === N - 1 ? 2.2 : 1;
+    if (vid) i === 0 ? vid.play().catch(() => {}) : vid.pause();
   };
-  if (reduce) { scenes.forEach(s => s.style.setProperty('--r', '200%')); setStep(N - 1); return; }
+  if (reduce) { gsap.set(txts, { opacity: 1 }); setStep(N - 1); return; }
   const md = $('.jmd', sec); drawSVG(md);
+  gsap.set(scenes.slice(1), { clipPath: 'inset(100% 0 0 0)' });
+  gsap.set(txts, { autoAlpha: 0 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  scenes.forEach((s, i) => {
-    const bg = $('.sbg', s), cap = $$('.scap > *', s), card = $('.gcard', s), at = i * 1;
-    if (i === 0) gsap.set(s, { '--r': '200%' });
-    else tl.fromTo(s, { '--r': '0%' }, { '--r': '200%', duration: .7, ease: 'power2.inOut' }, at - .35);
-    tl.fromTo(bg, { scale: 1.28 }, { scale: 1.04, duration: 1.4 }, Math.max(0, at - .35));
-    tl.fromTo(cap, { y: 80, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .06, ease: 'power3.out' }, at + (i ? .05 : 0))
-      .fromTo(card, { x: 80, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'power3.out' }, at + .15);
-    if (i < N - 1) tl.to([...cap, card], { y: -50, opacity: 0, filter: 'blur(10px)', duration: .25, ease: 'power2.in' }, at + .62);
-  });
+  const inText = (i, at) => {
+    const t = txts[i];
+    tl.set(t, { autoAlpha: 1 }, at)
+      .fromTo($$('.scap > *', t), { y: 70, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .06, ease: 'power3.out' }, at)
+      .fromTo($('.gcard', t), { x: 70, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'power3.out' }, at + .1);
+  };
+  const outText = (i, at) => tl.to([...$$('.scap > *', txts[i]), $('.gcard', txts[i])], { y: -50, opacity: 0, filter: 'blur(10px)', duration: .22, ease: 'power2.in' }, at).set(txts[i], { autoAlpha: 0 }, at + .23);
+  tl.fromTo($('.sbg', scenes[0]), { scale: 1.25 }, { scale: 1.04, duration: 1.2 }, 0);
+  inText(0, .05);
+  for (let i = 1; i < N; i++) {
+    const at = i;
+    outText(i - 1, at - .4);
+    tl.fromTo(scenes[i], { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .4, ease: 'power3.inOut' }, at - .18)
+      .fromTo('.wipe-edge', { top: '100%', opacity: 1 }, { top: '0%', duration: .4, ease: 'power3.inOut' }, at - .18)
+      .set('.wipe-edge', { opacity: 0 }, at + .23)
+      .fromTo($('.sbg', scenes[i]), { scale: 1.3 }, { scale: 1.04, duration: 1.2 }, at - .18);
+    inText(i, at + .22);
+  }
   tl.fromTo($('.finale .rays', sec), { opacity: 0, scale: .6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 10, duration: .8 }, N - 1)
     .to($$('.dr', md), { strokeDashoffset: 0, duration: .8, stagger: { amount: .3 } }, N - 1)
-    .to({}, { duration: .4 });
-  ST.create({ trigger: $('.jpin', sec), start: 'top top', end: () => '+=' + innerHeight * (N + .6), pin: true, scrub: 1, animation: tl,
-    onUpdate: st => setStep(Math.min(N - 1, Math.round(st.progress * tl.duration() - .25))),
-    onToggle: st => { if (!st.isActive) { sm.rate = 0; vid?.pause(); } else { const c = cur; cur = -1; setStep(c < 0 ? 0 : c); } } });
-  setStep(0);
+    .to({}, { duration: .35 });
+  ST.create({ trigger: $('.jpin', sec), start: 'top top', end: () => '+=' + innerHeight * (N + .4), pin: true, scrub: 1, animation: tl,
+    onUpdate: st => setStep(Math.min(N - 1, Math.floor(st.progress * tl.duration() + .1))),
+    onToggle: st => { if (!st.isActive) { sm.rate = 0; vid?.pause(); } else setStep(cur < 0 ? 0 : cur, true); } });
 }
 
 /* ---------- views ---------- */
@@ -358,6 +492,8 @@ views.home = () => {
     <div class="wrap"><div class="vid-stage"><div class="vid"><video src="media/range.mp4" poster="img/hero/banner.webp" muted loop playsinline preload="metadata"></video>
       <div class="cap"><b>Divine Fragrance &amp; <i>Aromatic Bliss</i></b><a class="btn btn-gold magnetic" href="#products"><span>All ${P.length} products</span>${arrow}</a></div></div></div></div>
   </section>
+
+  ${craftHTML()}
 
   ${journeyHTML()}
 
@@ -540,6 +676,7 @@ views.home.init = root => {
   const panels = $$('.panel', root);
   panels.forEach(pn => pn.addEventListener('pointerenter', () => panels.forEach(x => x.classList.toggle('on', x === pn))));
 
+  craftInit(root);
   journeyInit(root);
   sagaInit(root);
   field($('.fx-cta', root), 'sandal', { kinds: ['dust', 'dust', 'spark'], count: 40 });
@@ -567,7 +704,7 @@ views.products.init = (root, arg) => {
   const grid = $('#pgrid', root), empty = $('.empty', root);
   const draw = first => {
     const list = P.filter(p => (cat === 'all' || p.cat === cat) && p.name.toLowerCase().includes(q));
-    grid.innerHTML = list.map(card).join('');
+    grid.innerHTML = list.map(card).join(''); fixLinks(grid);
     empty.hidden = !!list.length;
     tilt(grid);
     if (!reduce) gsap.fromTo(grid.children, { y: 70, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out', stagger: .06, delay: first ? .4 : 0 });
@@ -577,7 +714,7 @@ views.products.init = (root, arg) => {
     cat = b.dataset.f; $$('.filters button', root).forEach(x => x.classList.toggle('on', x === b));
     const th = TB.themes[cat === 'all' ? 'durga' : CAT_THEME[cat]];
     $('.phero', root).style.cssText = `--c1:${th.c1};--c2:${th.c2};--acc:${th.acc}`;
-    try { history.replaceState(null, '', cat === 'all' ? '#products' : '#c-' + cat); } catch {}
+    try { const h = cat === 'all' ? 'products' : 'c-' + cat; history.replaceState(null, '', PATHMODE ? toPath(h) : '#' + h); } catch {}
     draw();
   });
   $('#q', root).addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
@@ -700,16 +837,40 @@ views.notfound = () => `<div class="view">${pageHero('durga', 'Page not found', 
   <section style="padding:100px 0"><div class="wrap"><a class="btn btn-ink magnetic" href="#home"><span>Back to home</span>${arrow}</a></div></section></div>`;
 views.notfound.init = root => field($('.phero .fx-back', root), 'durga', { count: 20 });
 
-/* ---------- router ---------- */
+/* ---------- router: clean URLs on the live site, #names inside previews ---------- */
 const app = $('#app');
 let current = null, first = true, routing = false;
+const PATHMODE = /^https?:$/.test(location.protocol) && !/claude|frame\.localhost/.test(location.hostname);
+const OLDCAT = { 'floral-agarbathies': 'floral', 'scented-agarbathies': 'scented', sambrani: 'sambrani', loban: 'loban', zipper_pouches: 'zipper_pouches' };
+const toPath = h => !h || h === 'home' ? '/' : h === 'products' ? '/collection' : h.startsWith('c-') ? '/collection/' + h.slice(2) : h.startsWith('p-') ? '/product/' + h.slice(2) : '/' + h;
+function fromPath(pth) {
+  const x = pth.replace(/^\/+|\/+$/g, '').split('/').map(decodeURIComponent);
+  if (!x[0]) return '';
+  if (x[0] === 'collection' || x[0] === 'products') return x[1] ? 'c-' + x[1] : 'products';
+  if (x[0] === 'product') { if (x[2]) return 'p-' + x[2]; return OLDCAT[x[1]] ? 'c-' + OLDCAT[x[1]] : 'p-' + x[1]; }
+  return x[0];
+}
+const navTo = h => { if (PATHMODE) { const u = toPath(h); if (u !== location.pathname) history.pushState(null, '', u); route(); } else location.hash = h; };
+function fixLinks(root = document) {
+  if (!PATHMODE) return;
+  $$('a[href^="#"]:not([data-skip])', root).forEach(a => { a.dataset.h = a.getAttribute('href').slice(1); a.setAttribute('href', toPath(a.dataset.h)); });
+}
+document.addEventListener('click', e => {
+  const sk = e.target.closest?.('a[data-skip]');
+  if (sk) { e.preventDefault(); app.focus(); return; }
+  if (!PATHMODE) return;
+  const a = e.target.closest?.('a[data-h]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); navTo(a.dataset.h);
+});
+if (PATHMODE && location.hash.length > 1 && location.pathname === '/') { try { history.replaceState(null, '', toPath(location.hash.slice(1))); } catch {} }
 function parse() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = PATHMODE ? fromPath(location.pathname) : decodeURIComponent(location.hash.slice(1));
   if (!h || h === 'home') return ['home'];
   if (h === 'products') return ['products', 'all'];
   if (h.startsWith('c-')) return ['products', h.slice(2)];
   if (h.startsWith('p-')) return ['product', h.slice(2)];
-  if (views[h] && h !== 'product') return [h];
+  if (views[h] && h !== 'product' && h !== 'notfound') return [h];
   return ['notfound'];
 }
 function themeOf(name, arg) {
@@ -728,7 +889,10 @@ function render(name, arg) {
   reveals(root); magnetic(root);
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === (name === 'product' ? 'products' : name)));
   const p = name === 'product' && byId[arg];
-  document.title = name === 'home' ? 'Tambulam Agarbathies' : (p ? p.name : TITLES[name]) + ' · Tambulam Agarbathies';
+  document.title = name === 'home' ? 'Tambulam Agarbathies · Divine Fragrance & Aromatic Bliss' : (p ? p.name + ' · ' + TB.cats[p.cat].name : name === 'products' && TB.cats[arg] ? TB.cats[arg].name : TITLES[name]) + ' · Tambulam Agarbathies';
+  const md = $('meta[name=description]'), DESC = { about: 'The family story of Sri Lakshmi Venkateswara Industries and Tambulam Agarbathies, Tadipatri, since 1996.', contact: 'Contact Tambulam Agarbathies in Tadipatri, Andhra Pradesh: phone, WhatsApp, email and distributor enquiries.', products: 'Browse 30 Tambulam agarbathies, sambrani, loban and zipper pouches, and order on WhatsApp.' };
+  if (md) md.content = p ? (introOf(p) || p.name).slice(0, 158) : DESC[name] || md.dataset.def || md.content;
+  fixLinks(root);
   requestAnimationFrame(() => ST.refresh());
   current = [name, arg];
   return root;
@@ -736,6 +900,7 @@ function render(name, arg) {
 const veil = $('.veil');
 async function route() {
   const [name, arg] = parse();
+  if (PATHMODE && name !== 'notfound') { const want = toPath(name === 'home' ? '' : name === 'products' ? (arg === 'all' ? 'products' : 'c-' + arg) : name === 'product' ? 'p-' + arg : name); if (want !== location.pathname) try { history.replaceState(null, '', want); } catch {} }
   if (current && current[0] === 'products' && name === 'products') { render(name, arg); return; }
   if (first) { first = false; render(name, arg); return; }
   if (routing) return;
@@ -764,7 +929,7 @@ async function route() {
   }
   routing = false;
 }
-addEventListener('hashchange', route);
+PATHMODE ? addEventListener('popstate', route) : addEventListener('hashchange', route);
 
 /* ---------- divine logo reveal ---------- */
 function intro() {
@@ -772,7 +937,7 @@ function intro() {
   const done = () => { el.remove(); document.body.classList.remove('is-loading'); ST.refresh(); };
   if (reduce) { gsap.to(el, { opacity: 0, duration: .4, onComplete: () => { done(); views[current[0]].enter?.(app.firstElementChild); } }); return; }
   const seen = ls.get('tb-intro'); ls.set('tb-intro', '1');
-  const speed = seen ? 1.8 : 1;
+  const speed = seen ? 2.6 : 1;
   const logo = $('.intro-logo', el), ember = $('.intro-ember', el);
   const lr = logo.getBoundingClientRect();
   gsap.set(ember, { left: lr.left + lr.width / 2, top: lr.bottom + 30, margin: -4.5 });
@@ -833,6 +998,7 @@ function intro() {
   });
 }
 
+fixLinks();
 route();
 intro();
 }
