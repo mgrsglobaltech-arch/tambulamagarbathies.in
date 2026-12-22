@@ -373,14 +373,14 @@ function craftInit(root) {
 const JOURNEY = [
   { k: 'Your home', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/range.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
   { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/journey/prayer.webp" alt="Cup sambrani with a Ganesh idol and a diya" loading="lazy">', pos: '50% 62%' },
-  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/hero/banner.webp" alt="" class="soft" loading="lazy">', pos: '50% 30%' }
+  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/craft/aarti.webp" alt="A priest raising the aarti flame on the ghats of Varanasi" loading="lazy">', pos: '36% 60%', cr: 'Photo: Ninara, CC BY 2.0' }
 ];
 /* full story: how it is made, then how it reaches your mandir */
 const STORY = [
   { k: 'Bamboo', cap: 'It begins <em>with bamboo.</em>', t: 'A slender, natural spine', d: 'Thin bamboo sticks, natural resins and fragrant oils: the honest ingredients of every Tambulam agarbatti.', media: '<img src="img/journey/nature.webp" alt="Bamboo leaves, resin and incense sticks" loading="lazy">', pos: '50% 50%', smoke: 0 },
   { k: 'Masala', cap: 'Ground <em>from nature.</em>', t: 'Sandalwood, wood powder &amp; herbs', d: 'Fragrant woods and natural powders are ground and blended into the masala that coats each stick.', media: '<img src="img/craft/masala.webp" alt="Sandalwood being ground into paste on a stone" loading="lazy">', pos: '50% 60%', smoke: 0, cr: 'Photo: Harsha K R, CC BY-SA 2.0' },
-  { k: 'Rolling', cap: 'Rolled <em>by hand.</em>', t: 'Patient, skilled hands', d: 'Each stick is rolled in masala until it is evenly coated: a craft passed down through generations of artisans.', media: '<img src="img/craft/rolling.webp" alt="An artisan rolling incense sticks by hand" loading="lazy">', pos: '30% 55%', smoke: 0, cr: 'Photo: Rod Waddington, CC BY-SA 2.0' },
-  { k: 'Drying', cap: 'Rested <em>in open air.</em>', t: 'Sun and time', d: 'Thousands of freshly rolled sticks dry in the open air until they are firm and ready to hold fragrance.', media: '<img src="img/craft/drying.webp" alt="Rows of incense sticks drying in the sun" loading="lazy">', pos: '50% 50%', smoke: 0, cr: 'Photo: Yasserius, CC BY-SA 4.0' },
+  { k: 'Rolling', cap: 'Rolled <em>by hand.</em>', t: 'Patient, skilled hands', d: 'Each stick is rolled in masala until it is evenly coated, then tied in bundles: a craft our artisans in Tadipatri have practised since 1996.', media: '<img src="img/hero/champa.webp" alt="A bundle of hand-rolled Tambulam champa agarbattis tied with thread" loading="lazy">', pos: '62% 62%', smoke: .4 },
+  { k: 'Drying', cap: 'Dried <em>and sorted.</em>', t: 'Thousands at a time', d: 'Freshly rolled sticks are dried until firm, then sorted by fragrance, ready for perfuming.', media: '<img src="img/craft/trays.webp" alt="Freshly made agarbattis arranged in trays" loading="lazy">', pos: '50% 45%', smoke: 0, cr: 'Photo: Vis M, CC BY-SA 4.0' },
   { k: 'Perfuming', cap: 'Kissed <em>with fragrance.</em>', t: 'The soul of the stick', d: 'Dipped in rich blends of rose, sandal, champa, lavender and more, the fragrance sinks deep into every stick.', media: '<img src="img/craft/perfume.webp" alt="Agarbattis in fragrance trays below shelves of perfume oils" loading="lazy">', pos: '50% 45%', smoke: 0, cr: 'Photo: Vis M, CC BY-SA 4.0' },
   { k: 'Packing', cap: 'Sealed <em>with devotion.</em>', t: 'Fresh in every Tambulam pack', d: 'Packed fresh at Sri Lakshmi Venkateswara Industries, Tadipatri, so every fragrance reaches you just as we made it.', media: '<img src="img/journey/rolled.webp" alt="A Tambulam pack with bundles of incense sticks" loading="lazy">', pos: '45% 60%', smoke: .5 },
   ...JOURNEY
@@ -473,9 +473,10 @@ views.home = () => {
     <canvas class="fx-back"></canvas>
     ${mandalaSVG()}
     ${giant(s0.word)}
-    <div class="arch"><div class="halo"></div>${finial}<i class="ring2"></i><i class="ring"></i><i class="floor"></i>
-      <div class="frame"><img class="a" src="${s0.img}" alt="${esc(p0.name)} incense pack"><img class="b" alt="" style="opacity:0"></div>
-      <i class="stick"></i><i class="holder"></i></div>
+    <div class="arch"><i class="spot"></i><div class="halo"></div><i class="pedestal"></i>
+      <div class="float">${finial}<i class="ring2"></i><i class="ring"></i>
+        <div class="frame"><img class="a" src="${s0.img}" alt="${esc(p0.name)} incense pack"><img class="b" alt="" style="opacity:0"></div></div>
+      <i class="holder"></i><i class="stick"><b class="flare"></b></i><div class="sparks">${'<i></i>'.repeat(14)}</div></div>
     <canvas class="hero-smoke"></canvas>
     <canvas class="fx-dust"></canvas>
     <canvas class="fx-front"></canvas>
@@ -554,7 +555,7 @@ views.home.init = root => {
   field($('.fx-dust', hero), 'sandal', { kinds: ['dust'], count: 34 });
   const smoke = new TB.Smoke($('.hero-smoke', hero), {
     rate: .5, size: 1.15, alpha: .6,
-    src: () => { const s = $('.arch .stick', hero), r = s.getBoundingClientRect(), h = hero.getBoundingClientRect(); return r.width ? [r.left + r.width / 2 - h.left, r.top - h.top] : null; }
+    src: () => { if (!$('.arch', hero).classList.contains('lit')) return null; const s = $('.arch .stick', hero), r = s.getBoundingClientRect(), h = hero.getBoundingClientRect(); const a = gsap.getProperty(s, 'rotation') * Math.PI / 180; return r.width ? [r.left + r.width / 2 - h.left + Math.sin(a) * 2, r.top - h.top] : null; }
   });
   onClean(() => smoke.destroy());
   const prog = $('.prog i', hero), thumbs = $$('.thumbs button', hero);
@@ -563,10 +564,31 @@ views.home.init = root => {
   const md = $('.mandala', hero);
   drawSVG(md);
 
+  /* the ritual: a stick is drawn from the pack, placed in the holder and lit */
+  const archEl = $('.arch', hero);
+  let riteTl = null;
+  const rite = (delay = 0) => {
+    const st = $('.stick', archEl), fl = $('.flare', archEl), sp = $$('.sparks i', archEl), sc = $('.sparks', archEl);
+    riteTl?.kill(); archEl.classList.remove('lit');
+    if (reduce) { archEl.classList.add('lit'); return; }
+    riteTl = gsap.timeline({ delay });
+    riteTl.set(st, { left: '50%', bottom: '30%', rotation: 0, scaleY: 0, opacity: 1, transformOrigin: '50% 100%' })
+      .to(st, { scaleY: 1, bottom: '46%', duration: 1.1, ease: 'power2.out' })
+      .to(st, { left: '6%', bottom: '64%', rotation: -24, duration: .9, ease: 'power2.inOut' }, '+=.15')
+      .to(st, { left: '-15%', bottom: '5%', rotation: -7, duration: 1.1, ease: 'power3.inOut' })
+      .add(() => {
+        const ar = archEl.getBoundingClientRect(), r = st.getBoundingClientRect();
+        gsap.set(sc, { left: r.left + r.width / 2 - ar.left, top: r.top - ar.top });
+        archEl.classList.add('lit');
+        gsap.fromTo(fl, { scale: 0, opacity: 1 }, { scale: 3.2, opacity: 0, duration: .9, ease: 'expo.out' });
+        sp.forEach(i => { const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 46; gsap.fromTo(i, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d - 18, opacity: 0, scale: .3, duration: .7 + Math.random() * .6, ease: 'power3.out' }); });
+      }, '+=.25');
+  };
+  onClean(() => riteTl?.kill());
   const startTimer = () => {
     if (reduce) return;
     timer?.kill();
-    timer = gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, duration: 8, ease: 'none', onComplete: () => go(idx + 1) });
+    timer = gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, duration: 9, ease: 'none', onComplete: () => go(idx + 1) });
   };
   onClean(() => timer?.kill());
 
@@ -585,6 +607,7 @@ views.home.init = root => {
     const oldCh = $$('.giant .ch', hero), lines = $$('.hero-copy .line-mask > *', hero);
     const finish = () => { busy = false; $$('.lay', bg).slice(0, -1).forEach(l => l.remove()); };
     if (reduce) { lay.style.setProperty('--r', '200%'); swap(); finish(); return; }
+    archEl.classList.remove('lit'); gsap.to($('.stick', archEl), { opacity: 0, duration: .4 });
     const tl = gsap.timeline({ onComplete: finish });
     tl.to(oldCh, { opacity: 0, y: -30, filter: 'blur(14px)', duration: .7, stagger: .03, ease: 'power2.in' }, 0)
       .to(lines, { yPercent: -105, opacity: 0, duration: .6, stagger: .04, ease: 'power3.in' }, 0)
@@ -615,6 +638,7 @@ views.home.init = root => {
       gsap.fromTo($$('.giant .ch', hero), { opacity: 0, y: 40, filter: 'blur(16px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.8, stagger: .07, ease: 'expo.out' });
       gsap.fromTo(lines, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .08, ease: 'expo.out', delay: .15 });
       gsap.fromTo('.hero .rule', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', delay: .4 });
+      rite(.9);
     }
     startTimer();
   }
@@ -638,6 +662,7 @@ views.home.init = root => {
       if (back) { back.mx = x; back.my = y; } if (front) { front.mx = x * 2; front.my = y * 2; }
     });
   }
+  if (!reduce) { const fz = gsap.to($('.float', hero), { y: -16, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }); onClean(() => fz.kill()); }
   ST.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: st => { st.isActive ? timer?.resume() : timer?.pause(); [back, front, smoke].forEach(f => f && (f.paused = !st.isActive)); } });
   if (!reduce && innerWidth > 960) {
     gsap.to($('.arch', hero), { yPercent: 14, scale: .92, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
@@ -645,7 +670,8 @@ views.home.init = root => {
     gsap.to($('.hero-copy', hero), { y: -140, opacity: 0, filter: 'blur(8px)', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
   }
   views.home.enter = () => {
-    if (reduce) { $$('.dr', md).forEach(p => p.style.strokeDashoffset = 0); return; }
+    if (reduce) { $$('.dr', md).forEach(p => p.style.strokeDashoffset = 0); rite(); return; }
+    rite(2.2);
     const tl = gsap.timeline({ onComplete: startTimer });
     tl.fromTo($('.hero-bg .lay', hero), { '--r': '0%', '--mx': '70%', '--my': '46%' }, { '--r': '210%', duration: 2.4, ease: 'power2.inOut' })
       .to($$('.dr', md), { strokeDashoffset: 0, duration: 3, stagger: { amount: 1.4 }, ease: 'power2.inOut' }, .3)
@@ -674,7 +700,7 @@ views.home.init = root => {
   if (!reduce) {
     gsap.to(words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: big, start: 'top 82%', end: 'bottom 50%', scrub: true } });
     const v = $('.vid', root);
-    gsap.timeline({ scrollTrigger: { trigger: '.vid-stage', start: 'top 85%', end: 'center 50%', scrub: 1 } })
+    if (innerWidth > 960) gsap.timeline({ scrollTrigger: { trigger: '.vid-stage', start: 'top 85%', end: 'center 50%', scrub: 1 } })
       .to(v, { width: '100%', borderRadius: '28px 28px 28px 28px', ease: 'none' })
       .to($('.vid .cap', root), { opacity: 1, duration: .3 }, .7);
     gsap.fromTo('.vid video', { scale: 1.35 }, { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.vid-stage', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -746,7 +772,7 @@ views.product = id => {
   <section class="pd" style="${themeVars(p.theme)}" data-theme="${p.theme}">
     <canvas class="fx-back"></canvas>${mandalaSVG()}${giant(word.length > 10 ? word.slice(0, 10) : word)}<canvas class="pd-smoke"></canvas><canvas class="fx-dust"></canvas>
     <div class="wrap">
-      <div class="arch"><div class="halo"></div>${finial}<i class="ring2"></i><i class="ring"></i><i class="floor"></i><div class="frame"><img src="${p.img}" alt="${esc(p.name)} pack"></div><i class="stick"></i><i class="holder"></i></div>
+      <div class="arch lit"><i class="spot"></i><div class="halo"></div><i class="pedestal"></i><div class="float">${finial}<i class="ring2"></i><i class="ring"></i><div class="frame"><img src="${p.img}" alt="${esc(p.name)} pack"></div></div><i class="holder"></i><i class="stick"></i></div>
       <div>
         <div class="crumb" data-rv><a href="#products">Collection</a><span>/</span><a href="#c-${p.cat}">${esc(c.name)}</a></div>
         <h1 data-split>${esc(p.name)}</h1>
@@ -773,6 +799,7 @@ views.product = id => {
 };
 views.product.init = root => {
   const pd = $('.pd', root); if (!pd) return;
+  if (!reduce) { const fz = gsap.to($('.float', pd), { y: -14, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }); onClean(() => fz.kill()); }
   field($('.fx-back', pd), pd.dataset.theme, { count: 26 });
   field($('.fx-dust', pd), 'sandal', { kinds: ['dust'], count: 26 });
   const sm = new TB.Smoke($('.pd-smoke', pd), { rate: .5, size: 1.1, alpha: .6, src: () => { const s = $('.stick', pd), r = s.getBoundingClientRect(), h = pd.getBoundingClientRect(); return [r.left + r.width / 2 - h.left, r.top - h.top]; } });
@@ -962,13 +989,11 @@ function intro() {
   gsap.set(['.ring-fill', '.ring-cut'], { opacity: 0 });
   gsap.set('.intro-word span', { yPercent: 120, opacity: 0 });
   gsap.set(['.intro-rays', '.intro-halo'], { opacity: 0, scale: .6 });
-  const cnt = $('.count', el), burn = $('.burn', el), tip = $('.tip', el), o = { v: 0 };
   const total = 4.4 / speed;
   const loaded = new Promise(r => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); setTimeout(r, 6000); });
   const tl = gsap.timeline({ paused: true });
   tl.timeScale(speed);
   tl.fromTo(ember, { scale: 0 }, { scale: 1, duration: .6, ease: 'back.out(3)' }, 0)
-    .to(o, { v: 100, duration: 4.4, ease: 'power1.inOut', onUpdate: () => { cnt.textContent = Math.round(o.v); burn.style.transform = `scaleX(${1 - o.v / 100})`; tip.style.left = o.v + '%'; } }, 0)
     .to('.intro-halo', { opacity: 1, scale: 1, duration: 2.4, ease: 'power2.out' }, .3)
     .to($$('.dr', md), { strokeDashoffset: 0, duration: 2.6, stagger: { amount: 1.2 }, ease: 'power2.inOut' }, .4)
     .to('.intro-rays', { opacity: .9, scale: 1, duration: 2.4, ease: 'power2.out' }, .9)
@@ -992,7 +1017,7 @@ function intro() {
     const x = br.left + br.width / 2 - (r.left + r.width / 2), y = br.top + br.height / 2 - (r.top + r.height / 2), s = br.width / r.width;
     gsap.set(el, { clipPath: 'circle(150% at 50% 50%)' });
     const out = gsap.timeline({ onComplete: () => { sm.destroy(); dust.destroy(); done(); } });
-    out.to(['.intro-word', '.intro-tag', '.intro-meter', '.intro-skip', ember], { opacity: 0, y: -20, filter: 'blur(8px)', duration: .6, ease: 'power2.in' }, 0)
+    out.to(['.intro-word', '.intro-tag', '.intro-skip', ember], { opacity: 0, y: -20, filter: 'blur(8px)', duration: .6, ease: 'power2.in' }, 0)
       .to(['.intro-rays', '.intro-mandala'], { scale: 1.6, opacity: 0, duration: 1.4, ease: 'power2.in' }, 0)
       .to('.intro-halo', { scale: 3, opacity: 0, duration: 1.4, ease: 'power2.in' }, .1)
       .set('.logo-real', { opacity: 1 }, 0).set('.logo-svg', { opacity: 0 }, 0)

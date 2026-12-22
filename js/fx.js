@@ -218,6 +218,7 @@
       if (this.rate) {
         this.acc += this.rate;
         const s = this.src();
+        if (!s) this.acc = 0;
         while (this.acc >= 1 && s) { this.acc--; this.emit(s[0], s[1]); }
       }
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
