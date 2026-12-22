@@ -661,3 +661,4 @@ body.rm .cstep{position:relative;opacity:1;visibility:visible;margin-bottom:24px
 .cta,.tradition{isolation:isolate}
 .cta .ctabg,.tradition .trbg{z-index:-2}
 .cta::before,.tradition::before{z-index:-1}
+.vid video{transform-origin:50% 50%}

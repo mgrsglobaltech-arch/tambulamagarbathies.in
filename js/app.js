@@ -371,7 +371,7 @@ function craftInit(root) {
 
 /* ---------- journey: to your mandir (clean, one scene at a time) ---------- */
 const JOURNEY = [
-  { k: 'Your home', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/range.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
+  { k: 'Your home', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/mandir.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
   { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/ai/b1-prayer.webp" alt="A woman lighting an agarbatti at her home mandir" loading="lazy">', pos: '18% 40%' },
   { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/ai/a6-divine.webp" alt="Agarbatti smoke rising into golden light in a temple" loading="lazy">', pos: '55% 40%' }
 ];
@@ -502,7 +502,7 @@ views.home = () => {
     <div class="wrap center"><span class="label lt">Since 1996 · Tadipatri</span>
       <p class="big">Every prayer deserves a fragrance that <span class="g">rises with it</span>. For three generations our family has lived by <span class="g">aroma, freshness</span> and devotion.</p>
       ${orn}</div>
-    <div class="wrap"><div class="vid-stage"><div class="vid"><video src="media/range.mp4" poster="img/hero/banner.webp" muted loop playsinline preload="metadata"></video>
+    <div class="wrap"><div class="vid-stage"><div class="vid"><video src="media/range.mp4" poster="img/range-poster.webp" muted loop playsinline preload="metadata"></video>
       <div class="cap"><b>Divine Fragrance &amp; <i>Aromatic Bliss</i></b><a class="btn btn-gold magnetic" href="#products"><span>All ${P.length} products</span>${arrow}</a></div></div></div></div>
   </section>
 
