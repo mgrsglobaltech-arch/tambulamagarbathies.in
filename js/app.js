@@ -169,12 +169,12 @@ function card(p) {
 }
 const gsz = w => `min(${Math.round(150 / Math.max(4.6, w.length))}vw,300px)`;
 const giant = (word, cls = '') => `<div class="giant ${cls}" style="--gs:${gsz(word)}" aria-hidden="true"><span class="w">${chars(word)}</span></div>`;
-function pageHero(theme, label, title, text, word) {
-  return `<section class="phero" style="${themeVars(theme)}" data-theme="${theme}">
-    <canvas class="fx-back"></canvas>${mandalaSVG()}${giant(word)}
+function pageHero(theme, label, title, text, word, bg) {
+  return `<section class="phero${bg ? ' has-bg' : ''}" style="${themeVars(theme)}" data-theme="${theme}">
+    ${bg ? `<img class="phbg" src="${bg}" alt="">` : ''}<canvas class="fx-back"></canvas>${mandalaSVG()}${giant(word)}
     <div class="wrap"><span class="label lt">${label}</span><h1 data-split>${title}</h1>${text ? `<p data-rv=".25">${text}</p>` : ''}</div></section>`;
 }
-const cta = () => `<section class="cta"><canvas class="fx-cta"></canvas><div class="wrap">
+const cta = () => `<section class="cta"><img class="ctabg" src="img/ai/b5-warehouse.webp" alt="" loading="lazy"><canvas class="fx-cta"></canvas><div class="wrap">
   <span class="label lt" style="justify-content:center">Distribution</span>
   <h2 class="h2" data-split>Bring Tambulam <em>to your town</em></h2>
   <p data-rv>Dealers, distributors and wholesalers: partner with Sri Lakshmi Venkateswara Industries and offer families a fragrance they trust.</p>
@@ -372,16 +372,16 @@ function craftInit(root) {
 /* ---------- journey: to your mandir (clean, one scene at a time) ---------- */
 const JOURNEY = [
   { k: 'Your home', cap: 'Home, <em>to your mandir.</em>', t: 'The sacred corner of your home', d: 'Beside your diya, your flowers and your deity, it becomes part of your daily prayer.', media: '<video src="media/range.mp4" muted loop playsinline preload="metadata"></video>', pos: '50% 40%' },
-  { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/journey/prayer.webp" alt="Cup sambrani with a Ganesh idol and a diya" loading="lazy">', pos: '50% 62%' },
-  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/craft/aarti.webp" alt="A priest raising the aarti flame on the ghats of Varanasi" loading="lazy">', pos: '36% 60%', cr: 'Photo: Ninara, CC BY 2.0' }
+  { k: 'The prayer', cap: 'Lit <em>with a prayer.</em>', t: 'A quiet moment', d: 'A single flame. The fragrance unfolds, the room grows still, and the mind turns inward.', media: '<img src="img/ai/b1-prayer.webp" alt="A woman lighting an agarbatti at her home mandir" loading="lazy">', pos: '18% 40%' },
+  { k: 'The divine', cap: 'Rising <em>to the divine.</em>', t: 'Your devotional journey', d: 'Smoke carries your prayer upward. A more peaceful journey to God, one fragrance at a time.', media: '<img src="img/ai/a6-divine.webp" alt="Agarbatti smoke rising into golden light in a temple" loading="lazy">', pos: '55% 40%' }
 ];
 /* full story: how it is made, then how it reaches your mandir */
 const STORY = [
-  { k: 'Bamboo', cap: 'It begins <em>with bamboo.</em>', t: 'A slender, natural spine', d: 'Thin bamboo sticks, natural resins and fragrant oils: the honest ingredients of every Tambulam agarbatti.', media: '<img src="img/journey/nature.webp" alt="Bamboo leaves, resin and incense sticks" loading="lazy">', pos: '50% 50%', smoke: 0 },
-  { k: 'Masala', cap: 'Ground <em>from nature.</em>', t: 'Sandalwood, wood powder &amp; herbs', d: 'Fragrant woods and natural powders are ground and blended into the masala that coats each stick.', media: '<img src="img/craft/masala.webp" alt="Sandalwood being ground into paste on a stone" loading="lazy">', pos: '50% 60%', smoke: 0, cr: 'Photo: Harsha K R, CC BY-SA 2.0' },
-  { k: 'Rolling', cap: 'Rolled <em>by hand.</em>', t: 'Patient, skilled hands', d: 'Each bamboo stick is rolled in masala until it is evenly coated, then gathered into bundles, thousands every day.', media: '<img src="img/craft/rolled.webp" alt="Bundles of freshly rolled agarbattis on wooden planks" loading="lazy">', pos: '55% 45%', smoke: 0, cr: 'Photo: DebnathLqag, CC BY-SA 4.0' },
-  { k: 'Drying', cap: 'Dried <em>and sorted.</em>', t: 'Thousands at a time', d: 'Freshly rolled sticks are dried until firm, then sorted by fragrance, ready for perfuming.', media: '<img src="img/craft/trays.webp" alt="Freshly made agarbattis arranged in trays" loading="lazy">', pos: '50% 45%', smoke: 0, cr: 'Photo: Vis M, CC BY-SA 4.0' },
-  { k: 'Perfuming', cap: 'Kissed <em>with fragrance.</em>', t: 'The soul of the stick', d: 'Dipped in rich blends of rose, sandal, champa, lavender and more, the fragrance sinks deep into every stick.', media: '<img src="img/craft/perfume.webp" alt="Agarbattis in fragrance trays below shelves of perfume oils" loading="lazy">', pos: '50% 45%', smoke: 0, cr: 'Photo: Vis M, CC BY-SA 4.0' },
+  { k: 'Bamboo', cap: 'It begins <em>with bamboo.</em>', t: 'A slender, natural spine', d: 'Thin bamboo sticks, natural resins and fragrant oils: the honest ingredients of every Tambulam agarbatti.', media: '<img src="img/ai/a4-bamboo.webp" alt="Bundles of split bamboo sticks beside a bamboo grove" loading="lazy">', pos: '60% 55%', smoke: 0 },
+  { k: 'Masala', cap: 'Ground <em>from nature.</em>', t: 'Sandalwood, wood powder &amp; herbs', d: 'Fragrant woods and natural powders are ground and blended into the masala that coats each stick.', media: '<img src="img/ai/a3-masala.webp" alt="Hands mixing agarbatti masala in a brass bowl" loading="lazy">', pos: '62% 50%', smoke: 0 },
+  { k: 'Rolling', cap: 'Rolled <em>by hand.</em>', t: 'Patient, skilled hands', d: 'Each bamboo stick is rolled in masala until it is evenly coated, then gathered into bundles, thousands every day.', media: '<img src="img/ai/a1-rolling.webp" alt="A South Indian woman hand-rolling agarbatti sticks" loading="lazy">', pos: '64% 45%', smoke: 0 },
+  { k: 'Drying', cap: 'Dried <em>and sorted.</em>', t: 'Thousands at a time', d: 'Freshly rolled sticks are dried until firm, then sorted by fragrance, ready for perfuming.', media: '<img src="img/ai/a2-drying.webp" alt="Rows of agarbattis drying on bamboo racks in sunlight" loading="lazy">', pos: '60% 50%', smoke: 0 },
+  { k: 'Perfuming', cap: 'Kissed <em>with fragrance.</em>', t: 'The soul of the stick', d: 'Dipped in rich blends of rose, sandal, champa, lavender and more, the fragrance sinks deep into every stick.', media: '<img src="img/ai/a5-perfume.webp" alt="Agarbatti sticks dipped in golden fragrance oil" loading="lazy">', pos: '62% 45%', smoke: 0 },
   { k: 'Packing', cap: 'Sealed <em>with devotion.</em>', t: 'Fresh in every Tambulam pack', d: 'Packed fresh at Sri Lakshmi Venkateswara Industries, Tadipatri, so every fragrance reaches you just as we made it.', media: '<img src="img/journey/rolled.webp" alt="A Tambulam pack with bundles of incense sticks" loading="lazy">', pos: '45% 60%', smoke: .5 },
   ...JOURNEY
 ];
@@ -724,7 +724,7 @@ views.products = arg => {
   const th = cat === 'all' ? 'durga' : CAT_THEME[cat];
   const title = cat === 'all' ? 'The <em>collection</em>' : esc(TB.cats[cat].name);
   return `<div class="view">
-  ${pageHero(th, 'Tambulam Agarbathies', title, cat === 'all' ? `${P.length} devotional fragrances in five collections, each made in Tadipatri by Sri Lakshmi Venkateswara Industries.` : esc(TB.cats[cat].blurb), 'COLLECTION')}
+  ${pageHero(th, 'Tambulam Agarbathies', title, cat === 'all' ? `${P.length} devotional fragrances in five collections, each made in Tadipatri by Sri Lakshmi Venkateswara Industries.` : esc(TB.cats[cat].blurb), 'COLLECTION', 'img/ai/b4-flatlay.webp')}
   <div class="filters"><div class="wrap">
     <button type="button" data-f="all" class="${cat === 'all' ? 'on' : ''}">All<sup>${P.length}</sup></button>
     ${Object.entries(TB.cats).map(([k, c]) => `<button type="button" data-f="${k}" class="${cat === k ? 'on' : ''}">${esc(c.name)}<sup>${P.filter(p => p.cat === k).length}</sup></button>`).join('')}
@@ -814,9 +814,9 @@ views.product.enter = root => {
 
 /* ABOUT */
 views.about = () => `<div class="view">
-  ${pageHero('jasmine', 'Our story', 'A legacy of <em>honest fragrance</em>', 'From turmeric and masalas to temple-grade incense: the Tambulam journey, told by the family behind Sri Lakshmi Venkateswara Industries.', 'LEGACY')}
+  ${pageHero('jasmine', 'Our story', 'A legacy of <em>honest fragrance</em>', 'From turmeric and masalas to temple-grade incense: the Tambulam journey, told by the family behind Sri Lakshmi Venkateswara Industries.', 'LEGACY', 'img/ai/b3-gopuram.webp')}
   ${sagaHTML(false)}
-  <section style="padding:clamp(100px,11vw,160px) 0"><div class="wrap"><div class="tradition"><canvas class="fx-tr"></canvas>
+  <section style="padding:clamp(100px,11vw,160px) 0"><div class="wrap"><div class="tradition"><img class="trbg" src="img/ai/b2-tambulam.webp" alt="" loading="lazy"><canvas class="fx-tr"></canvas>
     <span class="label lt">Ancient roots · timeless devotion</span><h2 class="h2" data-split>Tambulam — <em>a living tradition</em></h2>
     <p data-rv>Tambulam (betel leaves) has been inseparable from Indian civilisation for thousands of years — present in rituals, temples and family ceremonies as a symbol of auspicious beginnings and respect.</p>
     <p data-rv>Traditionally, Tambulam includes betel leaves, areca nuts, fruits, flowers, sweets, bangles, turmeric (pasupu), vermilion (kumkum) and incense sticks — each holding spiritual significance.</p>
@@ -828,7 +828,7 @@ views.about.init = root => { field($('.phero .fx-back', root), 'jasmine', { coun
 
 /* CONTACT */
 views.contact = () => `<div class="view">
-  ${pageHero('neelam', 'Contact', 'We would love to <em>hear from you</em>', 'Business enquiries, distribution requests or a question about a fragrance: our team in Tadipatri is happy to help.', 'NAMASTE')}
+  ${pageHero('neelam', 'Contact', 'We would love to <em>hear from you</em>', 'Business enquiries, distribution requests or a question about a fragrance: our team in Tadipatri is happy to help.', 'NAMASTE', 'img/ai/b6-doorway.webp')}
   <section style="padding:clamp(100px,11vw,160px) 0"><div class="wrap cgrid">
     <div class="cinfo" data-batch>
       <a href="tel:+918555915554"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span><small>Phone</small><b>+91 85559 15554</b></span></a>
