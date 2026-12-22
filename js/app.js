@@ -33,16 +33,29 @@ const finial = '<svg class="finial" viewBox="0 0 30 50" fill="none" stroke="curr
 const orn = '<svg class="orn" viewBox="0 0 180 18" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true"><path d="M0 9h70M110 9h70"/><path d="M90 1l8 8-8 8-8-8z"/><path d="M90 5l4 4-4 4-4-4z" fill="currentColor"/><circle cx="76" cy="9" r="1.5" fill="currentColor"/><circle cx="104" cy="9" r="1.5" fill="currentColor"/></svg>';
 const dia = '<svg class="dia" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width=".8"><path d="M8 1l7 7-7 7-7-7z"/><path d="M8 5l3 3-3 3-3-3z" fill="currentColor"/></svg>';
 
-/* hero slides */
+/* ---------- BLOOM hero: one fragrance at a time, cut-out pack, silk ribbon, drifting petals ---------- */
 const HERO = [
-  { pid: 's8', theme: 'rose', word: 'ROSE', img: 'img/hero/rose.webp', kicker: 'Divine fragrances' },
-  { pid: 's10', theme: 'lavender', word: 'LAVENDER', img: 'img/hero/lavender.webp', kicker: 'Calm in every curl of smoke' },
-  { pid: 's12', theme: 'sandal', word: 'SANDAL', img: 'img/hero/sandal.webp', kicker: 'Warm, woody, timeless' },
-  { pid: 's1', theme: 'champa', word: 'CHAMPA', img: 'img/hero/champa.webp', kicker: 'Golden blossoms for the altar' },
-  { pid: 'f3', theme: 'neelam', word: 'NEELAM', img: 'img/hero/neelam.webp', kicker: 'Premium incense sticks' },
-  { pid: 'f2', theme: 'durga', word: 'DURGA', img: 'img/hero/durga.webp', kicker: 'Royal essence edition' },
-  { pid: 's15', theme: 'talambralu', word: 'TALAMBRALU', img: 'img/hero/talambralu.webp', kicker: 'Jumbo pack, four in one' }
+  { pid: 's8', key: 'rose', tone: 'dark', label: 'Divine rose', lines: ['Where every', 'prayer'], em: 'blossoms.', script: 'Rose', img: 'img/hero-cut/rose.webp', bg: ['#a3123f', '#5c0722'], rb: ['#ffd0de', '#ff6f9a'] },
+  { pid: 's10', key: 'lavender', tone: 'light', label: 'Calm lavender', lines: ['Calm in', 'every'], em: 'breath.', script: 'Lavender', img: 'img/hero-cut/lavender.webp', bg: ['#f6f1fc', '#ddd0f2'], rb: ['#cbb6f2', '#7b52d9'] },
+  { pid: 's12', key: 'sandal', tone: 'light', label: 'Warm sandal', lines: ['A warmth', 'that'], em: 'lingers.', script: 'Sandal', img: 'img/hero-cut/sandal.webp', bg: ['#fcf4ea', '#f1d9bd'], rb: ['#f2c393', '#c0702a'] },
+  { pid: 's1', key: 'champa', tone: 'light', label: 'Golden champa', lines: ['Golden', 'blossoms of'], em: 'blessing.', script: 'Champa', img: 'img/hero-cut/champa.webp', bg: ['#fdf8e6', '#f5e3a8'], rb: ['#f7d672', '#d49a00'] },
+  { pid: 'f3', key: 'neelam', tone: 'light', label: 'Serene neelam', lines: ['Stillness,', 'in deep'], em: 'blue.', script: 'Neelam', img: 'img/hero-cut/neelam.webp', bg: ['#f0f4fc', '#d3dff5'], rb: ['#9fbaf0', '#2f5bd8'] },
+  { pid: 'f2', key: 'durga', tone: 'light', label: 'Royal durga', lines: ['Strength,', 'wrapped in'], em: 'grace.', script: 'Durga', img: 'img/hero-cut/durga.webp', bg: ['#fcf0ec', '#f2cfc4'], rb: ['#f3a08f', '#c62828'] },
+  { pid: 's15', key: 'talambralu', tone: 'light', label: 'Talambralu 4 in 1', lines: ['Four flowers,', 'one'], em: 'celebration.', script: 'Talambralu', img: 'img/hero-cut/talambralu.webp', bg: ['#effaf6', '#cdeee2'], rb: ['#8fd9c8', '#0f9f8b'] }
 ];
+const cutOf = p => p.img.replace('img/products/', 'img/cut/');
+const ribbonSVG = (cls, d) => `<svg class="bl-ribbon ${cls}" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <linearGradient id="rg-${cls}" x1="0" x2="1" y1="0" y2=".2"><stop offset="0" style="stop-color:var(--rb1)" stop-opacity="0"/><stop offset=".18" style="stop-color:var(--rb1)"/><stop offset=".5" style="stop-color:var(--rb2)"/><stop offset=".72" style="stop-color:var(--rb1)"/><stop offset="1" style="stop-color:var(--rb2)" stop-opacity="0"/></linearGradient></defs>
+  ${d.map((p, i) => `<path class="rb rb${i}" d="${p}" stroke="url(#rg-${cls})" />`).join('')}</svg>`;
+const RIB_BACK = ['M-80 690 C 240 560, 470 830, 760 650 S 1180 380, 1520 470', 'M-80 712 C 250 590, 480 850, 770 672 S 1190 410, 1520 492'];
+const RIB_FRONT = ['M640 860 C 820 740, 960 900, 1120 770 S 1380 640, 1540 720'];
+const RIB_SWEEP = ['M-200 980 C 200 520, 600 980, 980 520 S 1500 120, 1700 -80'];
+function heroSpecs(p) {
+  const pick = k => (p.specs.find(s => new RegExp(k, 'i').test(s[0])) || [])[1];
+  const rows = [['Fragrance', notesOf(p).join(', ') || TB.cats[p.cat].name.replace(' Agarbathies', '')], ['Burning time', pick('burn')], ['Pack', pick('gram') || pick('pack') || pick('cup')]].filter(r => r[1]);
+  return rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+}
+
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
@@ -162,9 +175,9 @@ function reveals(root) {
 
 /* ---------- shared snippets ---------- */
 function card(p) {
-  const n = notesOf(p).slice(0, 2).join(' · ') || 'Devotional incense';
-  return `<a class="card" href="#p-${p.id}" style="${themeVars(p.theme)}">
-    <div class="ph"><img src="${p.img}" alt="${esc(p.name)} pack" loading="lazy"></div>
+  const n = notesOf(p).slice(0, 2).join(' · ') || 'Devotional incense', t = TB.themes[p.theme] || TB.themes.rose;
+  return `<a class="card" href="#p-${p.id}" style="${themeVars(p.theme)};--p1:${TB.shade(t.c1, .86)};--p2:${TB.shade(t.c1, .62)}">
+    <div class="ph"><i class="halo"></i><img src="${cutOf(p)}" alt="${esc(p.name)} pack" loading="lazy"></div>
     <div class="meta"><span class="cat">${esc(TB.cats[p.cat].name)}</span><h3>${esc(p.name)}</h3><span class="notes">${esc(n)}</span><span class="disc">Discover ${arrow}</span></div></a>`;
 }
 const gsz = w => `min(${Math.round(150 / Math.max(4.6, w.length))}vw,300px)`;
@@ -461,42 +474,43 @@ function field(canvas, theme, opt = {}) {
 
 /* HOME */
 views.home = () => {
-  const s0 = HERO[0], p0 = byId[s0.pid], t0 = TB.themes[s0.theme];
+  const s0 = HERO[0], p0 = byId[s0.pid];
   const featured = ['s8', 's10', 's12', 's1', 'f2', 's15', 'f3', 'sb1'].map(i => byId[i]).filter(Boolean);
   const names = ['Gulab', 'Champa', 'Sandal', 'Lavender', 'Neelam', 'Loban', 'Sambrani', 'Durga', 'Talambralu', 'Sapthagiri', 'Rudra', 'Varahi'];
   const mq = (arr, alt) => `<span>${arr.map((n, i) => `${(i + alt) % 3 === 0 ? `<em>${n}</em>` : (i + alt) % 3 === 1 ? `<s>${n}</s>` : n}${dia}`).join('')}</span>`;
   const cats = Object.entries(TB.cats);
   return `<div class="view home">
-  <section class="hero" style="${themeVars(s0.theme)}" aria-roledescription="carousel" aria-label="Featured fragrances">
-    <div class="hero-bg"><div class="lay" style="--a:${t0.c1};--b:${t0.c2};--k:${deep(t0.c2)}"></div></div>
-    <div class="bokeh"><i></i><i></i><i></i><i></i></div>
+  <section class="bloom" data-tone="${s0.tone}" style="--b1:${s0.bg[0]};--b2:${s0.bg[1]};--rb1:${s0.rb[0]};--rb2:${s0.rb[1]}" aria-roledescription="carousel" aria-label="Featured fragrances">
+    <div class="bl-bg"><div class="lay" style="--a:${s0.bg[0]};--b:${s0.bg[1]}"></div></div>
+    <div class="bl-script" aria-hidden="true"><span>${esc(s0.script)}</span></div>
     <canvas class="fx-back"></canvas>
-    ${mandalaSVG()}
-    ${giant(s0.word)}
-    <div class="arch"><i class="spot"></i><div class="halo"></div><i class="pedestal"></i>
-      <div class="float">${finial}<i class="ring2"></i><i class="ring"></i>
-        <div class="frame"><img class="a" src="${s0.img}" alt="${esc(p0.name)} incense pack"><img class="b" alt="" style="opacity:0"></div></div>
-      <i class="holder"></i><i class="stick"><b class="flare"></b></i><div class="sparks">${'<i></i>'.repeat(14)}</div></div>
+    ${ribbonSVG('back', RIB_BACK)}
+    <div class="bl-prod"><i class="bl-shadow"></i><img class="a" src="${s0.img}" alt="${esc(p0.name)} pack"><img class="b" alt="" style="opacity:0"></div>
+    ${ribbonSVG('front', RIB_FRONT)}
     <canvas class="hero-smoke"></canvas>
-    <canvas class="fx-dust"></canvas>
     <canvas class="fx-front"></canvas>
-    <div class="hero-copy" aria-live="polite">
-      <div class="line-mask"><span class="label lt"><span class="n">N° 01</span>&nbsp;·&nbsp;<span class="c">${esc(TB.cats[p0.cat].name)}</span></span></div>
-      <h1><span class="line-mask"><span class="t">${esc(p0.name)}</span></span></h1>
-      <span class="line-mask"><span class="kicker k">${esc(s0.kicker)}</span></span>
-      <i class="rule"></i>
-      <p class="desc line-mask"><span class="d">${esc(introOf(p0))}</span></p>
-      <div class="acts line-mask"><span style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn btn-gold magnetic go" href="#p-${p0.id}"><span>Discover</span>${arrow}</a><a class="btn btn-line magnetic" href="#products"><span>The collection</span></a></span></div>
+    ${ribbonSVG('sweep', RIB_SWEEP)}
+    <div class="bl-copy" aria-live="polite">
+      <div class="line-mask"><span class="label lt"><span class="n">01</span>&nbsp;—&nbsp;<span class="c">${esc(s0.label)}</span></span></div>
+      <h1>${s0.lines.map(l => `<span class="line-mask"><span class="l">${esc(l)}</span></span>`).join('')}<span class="line-mask"><em class="em">${esc(s0.em)}</em></span></h1>
+      <p class="sub line-mask"><span class="d">${esc(introOf(p0))}</span></p>
+      <div class="line-mask"><a class="tlink go" href="#p-${p0.id}">Discover the fragrance ${arrow}</a></div>
     </div>
-    <div class="counter"><b class="cn">01</b><i style="--p:${1 / HERO.length}"></i><span>${String(HERO.length).padStart(2, '0')}</span></div>
-    <div class="hero-nav">
+    <dl class="bl-specs">${heroSpecs(p0)}</dl>
+    <div class="bl-nav">
+      <div class="bl-count"><b class="cn">01</b><i><s></s></i><span>${String(HERO.length).padStart(2, '0')}</span></div>
       <div class="arrows"><button class="rnd prev" type="button" aria-label="Previous fragrance"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button><button class="rnd next" type="button" aria-label="Next fragrance"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>
-      <div class="prog"><i></i></div>
-      <div class="thumbs">${HERO.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" style="--tc:${TB.themes[s.theme].c1}" aria-label="${esc(byId[s.pid].name)}"><img src="${s.img}" alt=""></button>`).join('')}</div>
+      <div class="thumbs">${HERO.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${esc(byId[s.pid].name)}"><img src="${s.img}" alt=""></button>`).join('')}</div>
     </div>
   </section>
 
-  <section class="marq" aria-label="Our fragrances"><div class="row r1">${mq(names, 0)}${mq(names, 0)}</div></section>
+  <section class="lineup">
+    <canvas class="fx-lu"></canvas>
+    <div class="wrap center"><span class="label">The Tambulam collection</span><h2 class="h2" data-split>Seven fragrances. <em>Infinite devotion.</em></h2></div>
+    <div class="lu-row">${HERO.map(s => `<a class="lu-item" href="#p-${s.pid}" style="--rb2:${s.rb[1]}"><img src="${s.img}" alt="${esc(byId[s.pid].name)}" loading="lazy"><span>${esc(byId[s.pid].name.replace(/ Agarbatti$/, ''))}</span></a>`).join('')}</div>
+    <div class="center"><a class="btn btn-ink magnetic" href="#products"><span>All ${P.length} products</span>${arrow}</a></div>
+  </section>
+
 
   <section class="mani dark">
     <div class="wrap center"><span class="label lt">Since 1996 · Tadipatri</span>
@@ -548,97 +562,78 @@ views.home = () => {
 };
 
 views.home.init = root => {
-  const hero = $('.hero', root);
+  const hero = $('.bloom', root);
   let idx = 0, busy = false, timer = null;
-  const back = field($('.fx-back', hero), HERO[0].theme, { count: 22 });
-  const front = field($('.fx-front', hero), HERO[0].theme, { count: 5, front: true, scale: 1.4 });
-  field($('.fx-dust', hero), 'sandal', { kinds: ['dust'], count: 34 });
-  const smoke = new TB.Smoke($('.hero-smoke', hero), {
-    rate: .5, size: 1.15, alpha: .6,
-    src: () => { if (!$('.arch', hero).classList.contains('lit')) return null; const s = $('.arch .stick', hero), r = s.getBoundingClientRect(), h = hero.getBoundingClientRect(); const a = gsap.getProperty(s, 'rotation') * Math.PI / 180; return r.width ? [r.left + r.width / 2 - h.left + Math.sin(a) * 2, r.top - h.top] : null; }
-  });
-  onClean(() => smoke.destroy());
-  const prog = $('.prog i', hero), thumbs = $$('.thumbs button', hero);
+  const fxOf = s => TB.themes[s.key] || TB.themes.rose;
+  const back = field($('.fx-back', hero), HERO[0].key, { count: 16, wind: 1 });
+  const front = field($('.fx-front', hero), HERO[0].key, { count: 9, front: true, scale: 1.6, wind: 1 });
+  const prod = $('.bl-prod', hero);
+  let front0 = $('img.a', prod), back0 = $('img.b', prod);
   HERO.forEach(s => { const i = new Image(); i.src = s.img; });
-  let front0 = $('.frame .a', hero), back0 = $('.frame .b', hero);
-  const md = $('.mandala', hero);
-  drawSVG(md);
-
-  /* the ritual: a stick is drawn from the pack, placed in the holder and lit */
-  const archEl = $('.arch', hero);
-  let riteTl = null;
-  const rite = (delay = 0) => {
-    const st = $('.stick', archEl), fl = $('.flare', archEl), sp = $$('.sparks i', archEl), sc = $('.sparks', archEl);
-    riteTl?.kill(); archEl.classList.remove('lit');
-    if (reduce) { archEl.classList.add('lit'); return; }
-    riteTl = gsap.timeline({ delay });
-    riteTl.set(st, { left: '50%', bottom: '30%', rotation: 0, scaleY: 0, opacity: 1, transformOrigin: '50% 100%' })
-      .to(st, { scaleY: 1, bottom: '46%', duration: 1.1, ease: 'power2.out' })
-      .to(st, { left: '6%', bottom: '64%', rotation: -24, duration: .9, ease: 'power2.inOut' }, '+=.15')
-      .to(st, { left: '-15%', bottom: '5%', rotation: -7, duration: 1.1, ease: 'power3.inOut' })
-      .add(() => {
-        const ar = archEl.getBoundingClientRect(), r = st.getBoundingClientRect();
-        gsap.set(sc, { left: r.left + r.width / 2 - ar.left, top: r.top - ar.top });
-        archEl.classList.add('lit');
-        gsap.fromTo(fl, { scale: 0, opacity: 1 }, { scale: 3.2, opacity: 0, duration: .9, ease: 'expo.out' });
-        sp.forEach(i => { const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 46; gsap.fromTo(i, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d - 18, opacity: 0, scale: .3, duration: .7 + Math.random() * .6, ease: 'power3.out' }); });
-      }, '+=.25');
-  };
-  onClean(() => riteTl?.kill());
+  const thumbs = $$('.thumbs button', hero), bar = $('.bl-count s', hero);
+  const ribs = $$('.bl-ribbon.back .rb, .bl-ribbon.front .rb', hero), sweep = $('.bl-ribbon.sweep .rb', hero);
+  drawSVG(hero, '.rb');
+  const drawRibbons = (d = 0) => { if (reduce) { ribs.forEach(r => r.style.strokeDashoffset = 0); return; } gsap.fromTo(ribs, { strokeDashoffset: (i, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: .15, delay: d }); };
   const startTimer = () => {
     if (reduce) return;
     timer?.kill();
-    timer = gsap.fromTo(prog, { scaleX: 0 }, { scaleX: 1, duration: 9, ease: 'none', onComplete: () => go(idx + 1) });
+    timer = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 8, ease: 'none', onComplete: () => go(idx + 1) });
   };
   onClean(() => timer?.kill());
-
-  function go(n, ox, oy) {
+  if (!reduce) {
+    const fl = gsap.to(prod, { y: -18, duration: 3.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    const rw = gsap.to($$('.bl-ribbon.back, .bl-ribbon.front', hero), { y: 10, duration: 4.2, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .6 });
+    onClean(() => { fl.kill(); rw.kill(); });
+  }
+  function go(n) {
     if (busy) return;
     n = (n + HERO.length) % HERO.length;
     if (n === idx) return;
     busy = true;
-    const s = HERO[n], p = byId[s.pid], t = TB.themes[s.theme];
-    const hr = hero.getBoundingClientRect();
-    if (ox == null) { const tr = thumbs[n].getBoundingClientRect(); ox = tr.left + tr.width / 2 - hr.left; oy = tr.top + tr.height / 2 - hr.top; }
+    const s = HERO[n], p = byId[s.pid], t = fxOf(s);
     thumbs.forEach((b, i) => b.classList.toggle('on', i === n));
-    const bg = $('.hero-bg', hero), lay = document.createElement('div');
-    lay.className = 'lay'; lay.style.cssText = `--a:${t.c1};--b:${t.c2};--k:${deep(t.c2)};--mx:${ox}px;--my:${oy}px;--r:0%`;
+    const bg = $('.bl-bg', hero), lay = document.createElement('div');
+    lay.className = 'lay'; lay.style.cssText = `--a:${s.bg[0]};--b:${s.bg[1]};opacity:0`;
     bg.append(lay);
-    const oldCh = $$('.giant .ch', hero), lines = $$('.hero-copy .line-mask > *', hero);
+    const lines = () => $$('.bl-copy .line-mask > *', hero);
     const finish = () => { busy = false; $$('.lay', bg).slice(0, -1).forEach(l => l.remove()); };
-    if (reduce) { lay.style.setProperty('--r', '200%'); swap(); finish(); return; }
-    archEl.classList.remove('lit'); gsap.to($('.stick', archEl), { opacity: 0, duration: .4 });
+    if (reduce) { lay.style.opacity = 1; swap(); finish(); return; }
+    hero.style.setProperty('--rb1', s.rb[0]); hero.style.setProperty('--rb2', s.rb[1]);
+    const L = sweep.getTotalLength();
     const tl = gsap.timeline({ onComplete: finish });
-    tl.to(oldCh, { opacity: 0, y: -30, filter: 'blur(14px)', duration: .7, stagger: .03, ease: 'power2.in' }, 0)
-      .to(lines, { yPercent: -105, opacity: 0, duration: .6, stagger: .04, ease: 'power3.in' }, 0)
-      .to('.hero .rule', { scaleX: 0, transformOrigin: 'right', duration: .6, ease: 'power3.in' }, 0)
-      .to(md, { rotation: '+=40', scale: 1.08, opacity: .15, duration: 1.2, ease: 'power2.inOut' }, 0)
-      .to(lay, { '--r': '210%', duration: 1.8, ease: 'power2.inOut' }, .1)
-      .add(swap, .7)
-      .to(md, { scale: 1, opacity: .38, duration: 1.6, ease: 'power2.out' }, 1.1);
+    tl.to(lines(), { y: -40, opacity: 0, filter: 'blur(10px)', duration: .55, stagger: .04, ease: 'power2.in' }, 0)
+      .to($('.bl-specs', hero), { opacity: 0, x: 30, duration: .5, ease: 'power2.in' }, 0)
+      .to($('.bl-script span', hero), { opacity: 0, x: -80, filter: 'blur(18px)', duration: .8, ease: 'power2.in' }, 0)
+      .to(front0, { x: -120, y: -60, rotation: -8, scale: .86, opacity: 0, filter: 'blur(14px)', duration: .9, ease: 'power3.in' }, .05)
+      .to(ribs, { opacity: 0, duration: .4 }, 0)
+      .fromTo(sweep, { strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, .15)
+      .add(() => { back?.burst(18); front?.burst(8); }, .3)
+      .to(lay, { opacity: 1, duration: 1.2, ease: 'power2.inOut' }, .4)
+      .add(swap, .85)
+      .to(sweep, { strokeDashoffset: -L, duration: 1, ease: 'power3.in' }, 1.25);
     function swap() {
       idx = n;
-      hero.style.cssText = themeVars(s.theme);
-      $('.n', hero).textContent = 'N° ' + String(n + 1).padStart(2, '0');
-      $('.c', hero).textContent = TB.cats[p.cat].name;
+      hero.dataset.tone = s.tone;
+      document.body.classList.toggle('on-dark', s.tone === 'dark');
+      hero.style.setProperty('--b1', s.bg[0]); hero.style.setProperty('--b2', s.bg[1]);
+      $('.n', hero).textContent = String(n + 1).padStart(2, '0');
+      $('.c', hero).textContent = s.label;
       $('.cn', hero).textContent = String(n + 1).padStart(2, '0');
-      $('.counter i', hero).style.setProperty('--p', (n + 1) / HERO.length);
-      $('.k', hero).textContent = s.kicker;
-      $('.t', hero).textContent = p.name;
+      $('.bl-copy h1', hero).innerHTML = s.lines.map(l => `<span class="line-mask"><span class="l">${esc(l)}</span></span>`).join('') + `<span class="line-mask"><em class="em">${esc(s.em)}</em></span>`;
       $('.d', hero).textContent = introOf(p);
-      $('.go', hero).href = '#p-' + p.id;
-      $('.giant .w', hero).innerHTML = chars(s.word); $('.giant', hero).style.setProperty('--gs', gsz(s.word));
-      back0.src = s.img; back0.alt = p.name + ' incense pack';
+      $('.go', hero).href = (PATHMODE ? toPath('p-' + p.id) : '#p-' + p.id); $('.go', hero).dataset.h = 'p-' + p.id;
+      $('.bl-specs', hero).innerHTML = heroSpecs(p);
+      $('.bl-script span', hero).textContent = s.script;
+      back0.src = s.img; back0.alt = p.name + ' pack';
       [front0, back0] = [back0, front0];
       back?.set(t.fx, TB.shade(t.c1, .2), t.acc); front?.set(t.fx, TB.shade(t.c1, .2), t.acc);
-      back?.burst(12); front?.burst(3);
       if (reduce) { front0.style.opacity = 1; back0.style.opacity = 0; return; }
-      gsap.set(front0, { opacity: 1, zIndex: 2 }); gsap.set(back0, { zIndex: 1 });
-      gsap.fromTo(front0, { clipPath: 'inset(100% 0 0 0)', scale: 1.25, filter: 'blur(12px)' }, { clipPath: 'inset(0% 0 0 0)', scale: 1, filter: 'blur(0px)', duration: 1.8, ease: 'expo.out', onComplete: () => gsap.set(back0, { opacity: 0 }) });
-      gsap.fromTo($$('.giant .ch', hero), { opacity: 0, y: 40, filter: 'blur(16px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.8, stagger: .07, ease: 'expo.out' });
-      gsap.fromTo(lines, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .08, ease: 'expo.out', delay: .15 });
-      gsap.fromTo('.hero .rule', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', delay: .4 });
-      rite(.9);
+      gsap.set(back0, { opacity: 0 });
+      gsap.fromTo(front0, { x: 140, y: 60, rotation: 6, scale: .9, opacity: 0, filter: 'blur(16px)' }, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out' });
+      gsap.fromTo($('.bl-script span', hero), { opacity: 0, x: 120, filter: 'blur(20px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 2, ease: 'expo.out', delay: .1 });
+      gsap.fromTo(lines(), { y: 60, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.3, stagger: .08, ease: 'expo.out', delay: .2 });
+      gsap.fromTo($('.bl-specs', hero), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out', delay: .5 });
+      gsap.set(ribs, { opacity: 1 }); drawRibbons(.3);
     }
     startTimer();
   }
@@ -651,48 +646,37 @@ views.home.init = root => {
   hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) go(idx + (d < 0 ? 1 : -1)); sx = null; });
   if (fine) {
-    const arch = $('.arch', hero);
-    const ax = gsap.quickTo(arch, 'rotationY', { duration: 1.6, ease: 'power3' }), ay = gsap.quickTo(arch, 'rotationX', { duration: 1.6, ease: 'power3' });
-    const gx = gsap.quickTo($('.giant', hero), 'x', { duration: 2, ease: 'power3' }), mx = gsap.quickTo(md, 'x', { duration: 2.2, ease: 'power3' });
-    gsap.set(arch, { transformPerspective: 1200 });
+    const px = gsap.quickTo(prod, 'x', { duration: 1.6, ease: 'power3' }), sxq = gsap.quickTo($('.bl-script', hero), 'x', { duration: 2, ease: 'power3' });
     hero.addEventListener('pointermove', e => {
       if (busy) return;
       const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      ax(x * 10); ay(-y * 6); gx(-x * 50); mx(x * 30);
+      px(x * 26); sxq(-x * 50);
       if (back) { back.mx = x; back.my = y; } if (front) { front.mx = x * 2; front.my = y * 2; }
     });
   }
-  if (!reduce) { const fz = gsap.to($('.float', hero), { y: -16, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }); onClean(() => fz.kill()); }
-  ST.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: st => { st.isActive ? timer?.resume() : timer?.pause(); [back, front, smoke].forEach(f => f && (f.paused = !st.isActive)); } });
+  ST.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: st => { st.isActive ? timer?.resume() : timer?.pause(); [back, front].forEach(f => f && (f.paused = !st.isActive)); } });
   if (!reduce && innerWidth > 960) {
-    gsap.to($('.arch', hero), { yPercent: 14, scale: .92, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to($('.giant', hero), { yPercent: -50, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to($('.hero-copy', hero), { y: -140, opacity: 0, filter: 'blur(8px)', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
+    gsap.to(prod, { yPercent: 10, scale: .94, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to($('.bl-copy', hero), { y: -120, opacity: 0, filter: 'blur(8px)', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
   }
+  document.body.classList.toggle('on-dark', HERO[0].tone === 'dark');
+  onClean(() => document.body.classList.remove('on-dark'));
   views.home.enter = () => {
-    if (reduce) { $$('.dr', md).forEach(p => p.style.strokeDashoffset = 0); rite(); return; }
-    rite(2.2);
+    if (reduce) { drawRibbons(); return; }
     const tl = gsap.timeline({ onComplete: startTimer });
-    tl.fromTo($('.hero-bg .lay', hero), { '--r': '0%', '--mx': '70%', '--my': '46%' }, { '--r': '210%', duration: 2.4, ease: 'power2.inOut' })
-      .to($$('.dr', md), { strokeDashoffset: 0, duration: 3, stagger: { amount: 1.4 }, ease: 'power2.inOut' }, .3)
-      .fromTo($('.arch', hero), { y: 140, opacity: 0, filter: 'blur(20px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' }, .6)
-      .fromTo($$('.giant .ch', hero), { opacity: 0, y: 60, filter: 'blur(20px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 2, stagger: .09, ease: 'expo.out' }, .8)
-      .fromTo($$('.hero-copy .line-mask > *', hero), { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.5, stagger: .1, ease: 'expo.out' }, 1.1)
-      .fromTo('.hero .rule', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'expo.inOut' }, 1.4)
-      .fromTo([$('.hero-nav', hero), $('.counter', hero)], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'expo.out' }, 1.6)
-      .add(() => back?.burst(16), 1);
+    tl.fromTo($('.bl-bg .lay', hero), { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out' })
+      .fromTo(prod, { y: 120, opacity: 0, scale: .9, filter: 'blur(20px)' }, { y: 0, opacity: 1, scale: 1, filter: 'blur(0px)', duration: 2, ease: 'expo.out' }, .3)
+      .fromTo($('.bl-script span', hero), { opacity: 0, x: 140, filter: 'blur(24px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' }, .4)
+      .fromTo($$('.bl-copy .line-mask > *', hero), { y: 60, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.4, stagger: .09, ease: 'expo.out' }, .6)
+      .fromTo([$('.bl-specs', hero), $('.bl-nav', hero)], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: .1 }, 1.1)
+      .add(() => { drawRibbons(); back?.burst(14); front?.burst(6); }, .5);
   };
 
-  /* marquee */
+  /* line-up of all seven */
+  field($('.fx-lu', root), 'rose', { kinds: ['petal', 'champa', 'bud', 'jasmine'], count: 18, wind: 1 });
   if (!reduce) {
-    const r = $('.marq .row', root); let x = 0;
-    const tick = () => {
-      const v = lenis ? lenis.velocity : 0, half = r.scrollWidth / 2;
-      x -= .6 + Math.min(Math.abs(v) * .3, 12);
-      if (x <= -half) x += half;
-      r.style.transform = `translate3d(${x}px,0,0) skewX(${gsap.utils.clamp(-8, 8, -v * .3)}deg)`;
-    };
-    gsap.ticker.add(tick); onClean(() => gsap.ticker.remove(tick));
+    const items = $$('.lu-item', root);
+    gsap.fromTo(items, { y: 140, opacity: 0, rotation: i => (i - 3) * 3 }, { y: 0, opacity: 1, rotation: 0, duration: 1.6, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: '.lu-row', start: 'top 85%' } });
   }
 
   /* manifesto + video */
@@ -769,10 +753,10 @@ views.product = id => {
   const sec = p.sections, story = intro.length > 1 || sec.length;
   const related = P.filter(x => x.cat === p.cat && x !== p).slice(0, 4);
   return `<div class="view">
-  <section class="pd" style="${themeVars(p.theme)}" data-theme="${p.theme}">
-    <canvas class="fx-back"></canvas>${mandalaSVG()}${giant(word.length > 10 ? word.slice(0, 10) : word)}<canvas class="pd-smoke"></canvas><canvas class="fx-dust"></canvas>
+  <section class="pd" style="${themeVars(p.theme)};--b1:${TB.shade(TB.themes[p.theme].c1, .9)};--b2:${TB.shade(TB.themes[p.theme].c1, .66)};--rb1:${TB.shade(TB.themes[p.theme].c1, .55)};--rb2:${TB.themes[p.theme].c1}" data-theme="${p.theme}">
+    <canvas class="fx-back"></canvas><div class="bl-script" aria-hidden="true"><span>${esc(p.name.replace(/\(.*\)/, '').replace(/ Agarbatti$/i, '').trim())}</span></div>${ribbonSVG('back', RIB_BACK)}<canvas class="fx-front"></canvas>
     <div class="wrap">
-      <div class="arch lit"><i class="spot"></i><div class="halo"></div><i class="pedestal"></i><div class="float">${finial}<i class="ring2"></i><i class="ring"></i><div class="frame"><img src="${p.img}" alt="${esc(p.name)} pack"></div></div><i class="holder"></i><i class="stick"></i></div>
+      <div class="pd-prod"><i class="bl-shadow"></i><img src="${cutOf(p)}" alt="${esc(p.name)} pack"></div>
       <div>
         <div class="crumb" data-rv><a href="#products">Collection</a><span>/</span><a href="#c-${p.cat}">${esc(c.name)}</a></div>
         <h1 data-split>${esc(p.name)}</h1>
@@ -799,17 +783,18 @@ views.product = id => {
 };
 views.product.init = root => {
   const pd = $('.pd', root); if (!pd) return;
-  if (!reduce) { const fz = gsap.to($('.float', pd), { y: -14, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }); onClean(() => fz.kill()); }
-  field($('.fx-back', pd), pd.dataset.theme, { count: 26 });
-  field($('.fx-dust', pd), 'sandal', { kinds: ['dust'], count: 26 });
-  const sm = new TB.Smoke($('.pd-smoke', pd), { rate: .5, size: 1.1, alpha: .6, src: () => { const s = $('.stick', pd), r = s.getBoundingClientRect(), h = pd.getBoundingClientRect(); return [r.left + r.width / 2 - h.left, r.top - h.top]; } });
-  onClean(() => sm.destroy());
+  field($('.fx-back', pd), pd.dataset.theme, { count: 14, wind: 1 });
+  field($('.fx-front', pd), pd.dataset.theme, { count: 5, front: true, scale: 1.5, wind: 1 });
+  drawSVG(pd, '.rb');
+  const ribs = $$('.rb', pd);
+  if (reduce) ribs.forEach(r => r.style.strokeDashoffset = 0);
+  else { gsap.to(ribs, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut', stagger: .15, delay: .4 }); const fz = gsap.to($('.pd-prod', pd), { y: -16, duration: 3.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }); onClean(() => fz.kill()); }
   tilt(root);
 };
 views.product.enter = root => {
   if (reduce) return;
-  gsap.fromTo($('.pd .arch', root), { y: 120, opacity: 0, filter: 'blur(16px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 2, ease: 'expo.out', delay: .1 });
-  gsap.fromTo($$('.pd .giant .ch', root), { opacity: 0, y: 40, filter: 'blur(16px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', stagger: .07, duration: 1.8, ease: 'expo.out' });
+  gsap.fromTo($('.pd .pd-prod', root), { y: 120, opacity: 0, scale: .92, filter: 'blur(16px)' }, { y: 0, opacity: 1, scale: 1, filter: 'blur(0px)', duration: 2, ease: 'expo.out', delay: .1 });
+  gsap.fromTo($('.pd .bl-script span', root), { opacity: 0, x: 120, filter: 'blur(20px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' });
 };
 
 /* ABOUT */
@@ -911,7 +896,7 @@ function parse() {
 }
 function themeOf(name, arg) {
   if (name === 'product' && byId[arg]) return byId[arg].theme;
-  return { home: HERO[0].theme, about: 'jasmine', contact: 'neelam', products: CAT_THEME[arg] || 'durga' }[name] || 'loban';
+  return { home: HERO[0].key, about: 'jasmine', contact: 'neelam', products: CAT_THEME[arg] || 'durga' }[name] || 'loban';
 }
 const TITLES = { products: 'Collection', about: 'Our story', contact: 'Contact', privacy: 'Privacy policy', terms: 'Terms & conditions', legal: 'Legal & compliance', notfound: 'Page not found' };
 function render(name, arg) {

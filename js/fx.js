@@ -124,7 +124,7 @@
   class Field {
     constructor(canvas, opt = {}) {
       this.c = canvas; this.g = canvas.getContext('2d');
-      this.n = Math.round((opt.count || 28) * (innerWidth < 760 ? .55 : 1)); this.front = !!opt.front; this.scale = opt.scale || 1; this.kinds = opt.kinds || null; this.slow = opt.slow || 1;
+      this.n = Math.round((opt.count || 28) * (innerWidth < 760 ? .55 : 1)); this.front = !!opt.front; this.scale = opt.scale || 1; this.kinds = opt.kinds || null; this.slow = opt.slow || 1; this.wind = opt.wind || 0;
       this.list = []; this.mx = 0; this.my = 0; this.t = 0; this.alive = true; this.speed = 1;
       this.set(opt.fx || 'petal', opt.col || '#e0306f', opt.acc || '#ffd3e2');
       this.resize = this.resize.bind(this); this.tick = this.tick.bind(this);
@@ -141,7 +141,7 @@
       if (reduce) this.drawStatic();
     }
     set(fx, col, acc) { this.fx = fx; this.col = col; this.acc = acc; }
-    burst(k = 14) { for (let i = 0; i < k; i++) { const p = this.spawn(false); p.y = rand(-.1, .6) * this.h; p.vy *= 2.4; p.vx = rand(-2, 2); this.list.push(p); } }
+    burst(k = 14) { for (let i = 0; i < k; i++) { const p = this.spawn(false); if (this.wind) { p.x = rand(-60, this.w * .3); p.y = rand(.1, .9) * this.h; p.vx = rand(3, 7) * p.d; p.vy = rand(-1, 1); } else { p.y = rand(-.1, .6) * this.h; p.vy *= 2.4; p.vx = rand(-2, 2); } this.list.push(p); } }
     spawn(anywhere) {
       const kind = pick(this.kinds || MIX[this.fx] || MIX.petal);
       const d = this.front ? rand(.9, 1.5) : rand(.35, 1);
@@ -149,8 +149,8 @@
       const col = kind === 'dust' ? '#e8c27a' : kind === 'chip' || kind === 'ember' ? this.col : Math.random() < .5 ? this.col : this.acc;
       return {
         kind, col: col.length === 7 ? col : '#ffffff', d, sz,
-        x: rand(0, this.w || 800), y: anywhere ? rand(-.1, 1) * (this.h || 600) : (kind === 'dust' ? (this.h || 600) + 20 : -40),
-        vx: rand(-.3, .3), vy: (kind === 'dust' ? -rand(.05, .3) : rand(.2, .6) * d) / this.slow, r: rand(0, 6.28), vr: rand(-.012, .012),
+        x: this.wind && !anywhere ? -40 : rand(0, this.w || 800), y: anywhere ? rand(-.1, 1) * (this.h || 600) : this.wind ? rand(-.2, .8) * (this.h || 600) : (kind === 'dust' ? (this.h || 600) + 20 : -40),
+        vx: this.wind ? rand(.9, 2.2) * d * this.wind : rand(-.3, .3), vy: (kind === 'dust' ? -rand(.05, .3) : rand(.2, .6) * d) / this.slow, r: rand(0, 6.28), vr: rand(-.012, .012),
         sw: rand(.5, 2), ph: rand(0, 6.28), flip: rand(.01, .04), life: 1
       };
     }
@@ -169,7 +169,7 @@
         p.x += (p.vx + Math.sin(this.t * .012 * p.sw + p.ph) * .5 * p.d) * this.speed;
         p.y += p.vy * this.speed;
         p.r += p.vr;
-        p.vx *= .99;
+        if (!this.wind) p.vx *= .99;
         const px = p.x + this.mx * 30 * p.d, py = p.y + this.my * 20 * p.d;
         if (p.y > h + 60 || p.y < -60 || p.x < -80 || p.x > w + 80) {
           if (list.length > this.n) { list.splice(i, 1); continue; }
