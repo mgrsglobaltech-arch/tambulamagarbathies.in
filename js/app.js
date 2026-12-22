@@ -869,7 +869,7 @@ views.contact.init = root => {
     <section style="padding:clamp(90px,10vw,140px) 0"><div class="wrap legal" data-rv>${TB.legal[k].html}</div></section></div>`;
   views[k].init = root => field($('.phero .fx-back', root), 'loban', { count: 18 });
 });
-views.notfound = () => `<div class="view">${pageHero('durga', 'Page not found', 'This path has <em>drifted away</em>', 'Like smoke from an agarbatti. Let us take you back.', '404')}
+views.notfound = () => `<div class="view">${pageHero('durga', 'Page not found', 'This path has <em>drifted away</em>', 'Like smoke from an agarbatti. Let us take you back.', '404', 'img/ai/c1-pack.webp')}
   <section style="padding:100px 0"><div class="wrap"><a class="btn btn-ink magnetic" href="#home"><span>Back to home</span>${arrow}</a></div></section></div>`;
 views.notfound.init = root => field($('.phero .fx-back', root), 'durga', { count: 20 });
 
